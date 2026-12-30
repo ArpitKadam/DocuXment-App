@@ -1,0 +1,30 @@
+{
+  "count": 2,
+  "results": [
+    {
+      "score": 1.0,
+      "document": {
+        "AccessionNumber": "ML24017A120",
+        "DocumentTitle": "Example Station - Inspection Report 05000000/2023001",
+        "DocumentDate": "2024-01-18",
+        "DocumentType": ["Inspection Report", "Letter"],
+        "DocketNumber": ["05000000"],
+        "DocumentReportNumber": ["IR 2023001"],
+        "DocumentSize": "1000",
+        "EstimatedPageCount": null,
+        "Url": "https://www.nrc.gov/docs/ML2401/ML24017A120.pdf",
+        "IsPackage": "No"
+      }
+    },
+    {
+      "score": 0.5,
+      "document": {
+        "AccessionNumber": "not-an-accession-number",
+        "DocumentType": ["Inspection Report"],
+        "Url": null
+      }
+    }
+  ],
+  "facets": {},
+  "pageNumber": 1
+}

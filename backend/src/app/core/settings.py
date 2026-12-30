@@ -1,5 +1,7 @@
 """Configuration, read from the environment and from `.env` in the working directory."""
 
+from pathlib import Path
+
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,3 +20,12 @@ class Settings(BaseSettings):
 
     qdrant_url: str = "http://127.0.0.1:6333"
     qdrant_api_key: SecretStr = Field(min_length=1)
+
+
+class AdamsSettings(BaseSettings):
+    """What the downloader needs, so it does not require the database secrets."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+
+    adams_primary_key: SecretStr = Field(min_length=1)
+    data_dir: Path = Path("data")

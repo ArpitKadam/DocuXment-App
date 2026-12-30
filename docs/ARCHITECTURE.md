@@ -4,12 +4,13 @@ How the repository is built now. The planned system is in [the design document](
 
 ## Current state
 
-A skeleton: one API with a health check, and its two databases.
+One API with a health check, its two databases, and a command-line downloader for ADAMS documents.
 
 ```
 backend/src/app/
   core/       settings.py (configuration), health.py (database checks)
   api/        main.py (the FastAPI app)
+  ingestion/  adams.py (search), download.py (files and manifest), pilot.py (entry point)
 backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), backend.Dockerfile
@@ -28,7 +29,19 @@ flowchart LR
   H --> Q[(Qdrant)]
 ```
 
+```mermaid
+flowchart LR
+  P[ingestion/pilot.py] --> S[adams.py] -->|key| A[(ADAMS search API)]
+  P --> D[download.py] -->|no key| W[(www.nrc.gov PDFs)]
+  D --> F[(data/pdfs and data/manifest.json)]
+```
+
 ## Rules the code keeps
+
+- Search results are untrusted: accession numbers are checked before they name a file, only `https://www.nrc.gov/docs/*.pdf` is fetched, and redirects are not followed.
+- The ADAMS key is sent to the search API only.
+- A file gets its final name only when complete, so `data/pdfs` never holds a half-written PDF.
+- The manifest is one JSON file, rewritten atomically. Document records move to PostgreSQL when something needs to query them.
 
 - `api` depends on `core`; `core` depends on neither the API nor the UI.
 - Settings come from `core/settings.py` only. Secrets are `SecretStr`, and validation errors do not print input values, because that would print other keys from `.env`.
