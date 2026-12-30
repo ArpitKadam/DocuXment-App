@@ -1,0 +1,8 @@
+{
+  "routes": {
+    "GET /api/health": ["200", "503"]
+  },
+  "models": {
+    "Health": ["postgres", "qdrant", "status"]
+  }
+}

@@ -10,3 +10,9 @@
 - **What changed:** Added `CLAUDE.md`. Marked Task 1 done in `TASK.md`.
 - **How it works:** The agent now creates feature branches, opens pull requests and merges them. It still stops after each task, and still needs fresh permission to rewrite history or change repository settings.
 - **How it was verified:** `main` on GitHub holds one commit with 8 files. No code to test yet.
+
+## 2026-12-31 — Task 2: project skeleton, tests and CI
+- **What changed:** A uv project with `.venv` in the repository, `GET /api/health`, settings, Compose files for the app and for tests, a Dockerfile, four test groups and a CI workflow.
+- **How it works:** `create_app` builds the API from a `Settings` object. The health route connects to PostgreSQL and lists Qdrant collections, and answers 200 only if both work, otherwise 503 with the failing one marked `down`.
+- **How it was verified:** `uv run pytest`: 13 passed. A temporary test calling `https://example.com` failed with `SocketConnectBlockedError`. `ruff format --check`, `ruff check` and `mypy` were clean. The full stack, built from the Dockerfile and started with the real `.env`, returned `{"status":"ok","postgres":"ok","qdrant":"ok"}`; so did a local `uvicorn` run. `pip-audit` found no known vulnerabilities.
+- **Limitations / follow-ups:** The network block does not cover PostgreSQL's C driver. No `/metrics` endpoint, database schema or migrations yet; they arrive with the first data.

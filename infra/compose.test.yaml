@@ -1,0 +1,35 @@
+# Throwaway databases for the hermetic tests. Nothing here is a real secret.
+# docker compose -f infra/compose.test.yaml up -d --wait
+name: docuxment-test
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: docuxment
+      POSTGRES_DB: docuxment
+      POSTGRES_PASSWORD: test-only-password
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U docuxment -d docuxment"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    environment:
+      QDRANT__SERVICE__API_KEY: test-only-key
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:56333:6333"
+    tmpfs:
+      - /qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

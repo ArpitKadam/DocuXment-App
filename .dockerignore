@@ -1,0 +1,8 @@
+# Allow-list: anything not named here, including .env and data/, never reaches an image.
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!backend/src/**
+**/__pycache__
