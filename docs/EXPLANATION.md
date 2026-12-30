@@ -1,0 +1,7 @@
+# Work log
+
+## 2026-12-31 — Task 1: remove the old project
+- **What changed:** Deleted the hackathon app (`api.py`, `flask_app.py`, `rag_logic.py`, `utils/`, `templates/`, `static/`, `requirements.txt`, `apt.txt`, `claim_log.db`, `llm_model_comparison.md`, `rag_flowchart.png`, committed `__pycache__/`). Added the Apache 2.0 licence, a temporary README and a wider `.gitignore`.
+- **How it works:** The repository now holds only planning documents. The owner replaces the Git history with a single new commit, so the old files and the large PDFs and indexes in past commits leave the `main` branch.
+- **How it was verified:** `find` shows only the new files, `.env` and `CLAUDE.local.md`; `git status --ignored` shows both as ignored; `uvx detect-secrets scan` on the 8 files to be committed found 0 secrets; a pattern search for keys and email addresses found none; the `LICENSE` SHA-256 is `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, the standard Apache 2.0 text.
+- **Limitations / follow-ups:** No backup was taken, at the owner's request. A force push does not immediately remove old commits from GitHub's servers; they can stay reachable by commit ID until GitHub cleans them up or Support removes them.

@@ -1,0 +1,27 @@
+# Secrets and local agent settings
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+
+# Downloaded documents and derived files stay on this machine
+/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+
+# Tools and editors
+.vscode/
+graphify-out/
+*.log
