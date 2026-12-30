@@ -2,9 +2,9 @@
 
 Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31-production-rag-design.md)
 
-**How this works:** one task at a time, each delivered as a pull request. After each task, work stops for review and commit. The next task starts only after "Go for Task n".
+**How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Task 1 files changed; waiting for the owner to replace the Git history.
+**Status:** Task 1 done. Task 2 not started.
 
 ## Every task must
 
@@ -24,7 +24,6 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 | What | Needed before |
 |---|---|
-| Run the history reset commands | End of Task 1 |
 | Add `HF_TOKEN`, `POSTGRES_PASSWORD` and `QDRANT_API_KEY` to `.env` | Task 2 |
 | Start Docker Desktop | Task 2 |
 | Turn on the GitHub rule that blocks merging until CI passes | End of Task 2 |
@@ -36,8 +35,8 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 ## Phase 0: clean start
 
-- [ ] **Task 1. Remove the old project.** Delete the old code and data, update `.gitignore`, add the Apache 2.0 licence and a short temporary README.
-  *Done when:* only the new files remain, a secret scan is clean, and the owner has pushed the clean history.
+- [x] **Task 1. Remove the old project.** Delete the old code and data, update `.gitignore`, add the Apache 2.0 licence and a short temporary README.
+  *Done when:* only the new files remain, a secret scan is clean, and the clean history is pushed.
 - [ ] **Task 2. Project skeleton, tests and CI.** Python 3.12 with uv, settings, PostgreSQL and Qdrant in Docker, a health endpoint, the four test groups, blocked internet access in tests, and GitHub Actions.
   *Done when:* CI is green on a pull request, a deliberate outside connection fails its test, and `/api/health` reports both databases as working.
 
