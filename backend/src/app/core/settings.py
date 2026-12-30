@@ -22,10 +22,15 @@ class Settings(BaseSettings):
     qdrant_api_key: SecretStr = Field(min_length=1)
 
 
-class AdamsSettings(BaseSettings):
-    """What the downloader needs, so it does not require the database secrets."""
+class DataSettings(BaseSettings):
+    """For commands that only work on local files, so they need no secrets."""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
-    adams_primary_key: SecretStr = Field(min_length=1)
     data_dir: Path = Path("data")
+
+
+class AdamsSettings(DataSettings):
+    """What the downloader needs, so it does not require the database secrets."""
+
+    adams_primary_key: SecretStr = Field(min_length=1)

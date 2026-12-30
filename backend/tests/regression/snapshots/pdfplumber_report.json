@@ -1,0 +1,94 @@
+{
+  "document_id": "ML24001A001",
+  "pages": [
+    {
+      "number": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "image": "pages/ML24001A001/0001.png",
+      "status": "ok",
+      "reason": "",
+      "signals": {
+        "characters": 235,
+        "image_coverage": 0.062,
+        "garbled": 0.0,
+        "drawings": 7
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "bbox": [
+            0.118,
+            0.098,
+            0.407,
+            0.121
+          ],
+          "text": "Inspection Summary",
+          "rows": null
+        },
+        {
+          "type": "text",
+          "bbox": [
+            0.118,
+            0.181,
+            0.538,
+            0.248
+          ],
+          "text": "Inspectors reviewed the maintenance records, line 0.\nInspectors reviewed the maintenance records, line 1.\nInspectors reviewed the maintenance records, line 2.\nInspectors reviewed the maintenance records, line 3.",
+          "rows": null
+        },
+        {
+          "type": "table",
+          "bbox": [
+            0.118,
+            0.394,
+            0.608,
+            0.47
+          ],
+          "text": "Finding | Severity\nValve | Green\nPump | White",
+          "rows": [
+            [
+              "Finding",
+              "Severity"
+            ],
+            [
+              "Valve",
+              "Green"
+            ],
+            [
+              "Pump",
+              "White"
+            ]
+          ]
+        },
+        {
+          "type": "figure",
+          "bbox": [
+            0.118,
+            0.558,
+            0.444,
+            0.748
+          ],
+          "text": "",
+          "rows": null
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "image": "pages/ML24001A001/0002.png",
+      "status": "unreadable",
+      "reason": "no text layer",
+      "signals": {
+        "characters": 0,
+        "image_coverage": 1.0,
+        "garbled": 0.0,
+        "drawings": 0
+      },
+      "blocks": []
+    }
+  ],
+  "error": ""
+}

@@ -2,7 +2,7 @@
 
 A retrieval-augmented question answering system over US nuclear plant oversight records from the NRC's public ADAMS library. Every answer will cite the exact page it came from.
 
-**This is a rebuild in progress.** So far there is an API with a health check, its two databases, tests, CI and a document downloader. Nothing answers questions yet.
+**This is a rebuild in progress.** So far there is an API with a health check, its two databases, tests, CI, a document downloader and a first PDF parser. Nothing answers questions yet.
 
 ## Run it
 
@@ -24,6 +24,14 @@ uv run python -m app.ingestion.pilot
 ```
 
 It saves about 30 PDFs and `manifest.json` under `data/`, which Git ignores. Running it again downloads only what is missing.
+
+Then turn them into pages and blocks, with an image of every page:
+
+```sh
+uv run python -m app.ingestion.parse
+```
+
+Results go to `data/parsed/` and `data/pages/`. This is the fast parser: it reads the text layer only, so scanned pages are marked unreadable for now.
 
 ## Develop
 
