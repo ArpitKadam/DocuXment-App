@@ -16,7 +16,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
    - **Red team:** anything that accepts outside content or controls access
 3. Run all tests without internet, API keys, a GPU or model downloads.
 4. Pass **every test in CI on the pull request** before it is merged.
-5. Update `docs/EXPLANATION.md`, and `docs/ARCHITECTURE.md` if the structure changed.
+5. Update `docs/ARCHITECTURE.md` if the structure changed.
 
 Benchmarks that need real models or paid Gemini calls are started by hand and save their results. CI checks against those saved results.
 

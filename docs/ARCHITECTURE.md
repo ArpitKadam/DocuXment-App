@@ -14,7 +14,7 @@ backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), backend.Dockerfile
 .github/      CI workflow
-docs/         design, architecture, work log, task plans
+docs/         design, architecture, task plans
 pyproject.toml, uv.lock   Python project; .venv is created beside them
 .env.example  names of the required keys
 ```
@@ -35,6 +35,7 @@ flowchart LR
 - A public endpoint never returns error text, hosts or keys. Details go to the log as the error type.
 - Database clients are synchronous; FastAPI runs those routes in a thread pool.
 - Published ports bind to `127.0.0.1`. The image build context is an allow-list (`.dockerignore`).
+- A red-team test fails if a `.env` file or anything shaped like a key would be committed.
 - Tests reach only this machine (`pytest-socket`). PostgreSQL's C driver is outside that block.
 
 ## CI

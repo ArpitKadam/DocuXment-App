@@ -38,7 +38,7 @@ src = ["backend/src"]
 select = ["E", "F", "W", "I", "UP", "B", "S", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
-"backend/tests/**" = ["S101", "S105", "S106"]
+"backend/tests/**" = ["S101", "S105", "S106", "S603", "S607"]
 
 [tool.mypy]
 python_version = "3.12"

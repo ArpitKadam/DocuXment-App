@@ -31,7 +31,7 @@
 | Unit | Settings load and ignore unknown keys; a missing or empty secret is rejected; secrets never appear in errors or `repr`; an outside connection is blocked |
 | Hermetic | Health is 200 with both up; 503 with a wrong Qdrant key; 503 with PostgreSQL unreachable |
 | Regression | The API's routes, methods and response fields match a saved snapshot |
-| Red team | A failing health check leaks no password, key, host or error text, in the response or the logs; ports bind to this machine only; the image build cannot see secrets |
+| Red team | A failing health check leaks no password, key, host or error text, in the response or the logs; ports bind to this machine only; the image build cannot see secrets; no `.env` or key would be committed |
 
 ## Steps
 
@@ -40,7 +40,7 @@
 - [x] Add the Compose files; make hermetic and regression tests pass.
 - [x] Add the Dockerfile; run the full stack and call `/api/health` with the real `.env`.
 - [x] Add CI; open the pull request and fix whatever fails.
-- [x] Update `README.md`, `docs/ARCHITECTURE.md`, `docs/EXPLANATION.md` and `TASK.md`; merge.
+- [x] Update `README.md`, `docs/ARCHITECTURE.md` and `TASK.md`; merge.
 
 ## Limits
 
