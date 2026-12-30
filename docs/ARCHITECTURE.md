@@ -9,6 +9,7 @@ No application code yet.
 ```
 README.md       project entry point
 TASK.md         task backlog
+CLAUDE.md       rules for AI coding agents
 LICENSE         Apache 2.0
 .env.example    names of the required keys
 docs/           design, architecture and work log
