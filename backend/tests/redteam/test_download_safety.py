@@ -103,3 +103,20 @@ def test_key_goes_to_the_search_service_only(
     assert seen == {"adams-api.nrc.gov": "test-only-secret-key", "www.nrc.gov": None}
     assert "test-only-secret-key" not in caplog.text
     assert "test-only-secret-key" not in (tmp_path / "manifest.json").read_text(encoding="utf-8")
+
+
+def test_unencodable_characters_in_a_search_result_are_replaced(tmp_path: Path) -> None:
+    document = Document.model_validate(
+        {
+            "AccessionNumber": "ML24001A001",
+            "DocumentTitle": "a\ud800b",
+            "DocketNumber": ["\udfff"],
+            "Url": GOOD_URL,
+        }
+    )
+    client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200, content=PDF)))
+
+    download.download_all([document], client, tmp_path, sleep=lambda _: None)
+
+    entry = download.load_manifest(tmp_path)["ML24001A001"]
+    assert (entry.title, entry.docket_numbers) == ("a?b", ["?"])

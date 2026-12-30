@@ -7,7 +7,7 @@ The heavier parsers handle layout.
 from statistics import median
 from typing import Any
 
-from app.core.document import Bbox, Block
+from app.core.document import Bbox, Block, utf8_safe
 
 # A picture this large is the page scan itself, not a figure on the page.
 FIGURE_AREA = (0.03, 0.85)
@@ -42,7 +42,7 @@ def parse_blocks(page: Any) -> list[Block]:
     blocks = []
     table_boxes = []
     for table in page.find_tables():
-        rows = [[(cell or "").strip() for cell in row] for row in table.extract()]
+        rows = [[utf8_safe((cell or "").strip()) for cell in row] for row in table.extract()]
         # A single framed cell is a boxed paragraph, not a table.
         if len(rows) < 2 or len(rows[0]) < 2 or not any(any(row) for row in rows):
             continue
@@ -99,7 +99,7 @@ def _text_blocks(lines: list[dict[str, Any]], place: Any) -> list[Block]:
     return [
         Block(
             type="heading" if heading else "text",
-            text="\n".join(line["text"] for line in group),
+            text=utf8_safe("\n".join(line["text"] for line in group)),
             bbox=place(
                 (
                     min(line["x0"] for line in group),

@@ -8,6 +8,11 @@ from pydantic import BaseModel
 Bbox = tuple[float, float, float, float]
 
 
+def utf8_safe(text: str) -> str:
+    """Replace lone surrogates: outside files can contain them, and UTF-8 cannot."""
+    return text.encode("utf-8", "replace").decode("utf-8")
+
+
 class Block(BaseModel):
     type: Literal["text", "heading", "table", "figure"]
     bbox: Bbox

@@ -34,7 +34,10 @@ def _stream(dictionary: str, data: bytes) -> bytes:
     return f"<< {dictionary} /Length {len(data)} >>\nstream\n".encode() + data + b"\nendstream"
 
 
-def make_pdf(*pages: PageSpec) -> bytes:
+def make_pdf(*pages: PageSpec, identity_font: bool = False) -> bytes:
+    """`identity_font` adds a font F3 whose two-byte codes are read as Unicode numbers."""
+    extra_font = 6 + 2 * len(pages)
+    fonts = f" /F3 {extra_font} 0 R" if identity_font else ""
     kids = " ".join(f"{6 + 2 * index} 0 R" for index in range(len(pages)))
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
@@ -53,10 +56,17 @@ def make_pdf(*pages: PageSpec) -> bytes:
             boxes += " /CropBox [{} {} {} {}]".format(*page.crop_box)
         objects.append(
             f"<< /Type /Page /Parent 2 0 R {boxes} /Rotate {page.rotate} "
-            f"/Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> "
+            f"/Resources << /Font << /F1 3 0 R /F2 4 0 R{fonts} >> /XObject << /Im1 5 0 R >> >> "
             f"/Contents {7 + 2 * index} 0 R >>".encode()
         )
         objects.append(_stream("", page.content.encode("latin-1")))
+    if identity_font:
+        objects.append(
+            b"<< /Type /Font /Subtype /Type0 /BaseFont /Helvetica /Encoding /Identity-H "
+            b"/ToUnicode /Identity-H /DescendantFonts [<< /Type /Font /Subtype /CIDFontType2 "
+            b"/BaseFont /Helvetica /DW 600 /CIDSystemInfo "
+            b"<< /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> >>] >>"
+        )
 
     output = bytearray(b"%PDF-1.7\n")
     offsets = []

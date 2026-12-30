@@ -8,11 +8,14 @@ import hashlib
 import io
 import logging
 from collections import Counter
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
 import pdfplumber
 import pypdfium2 as pdfium
+from pdfminer.pdfpage import PDFPage
+from pydantic import ValidationError
 
 from app.core.document import Page, ParsedDocument
 from app.core.settings import DataSettings
@@ -23,7 +26,7 @@ from app.ingestion.score import judge, measure
 logger = logging.getLogger(__name__)
 
 # Change the revision when the output changes, so saved results are made again.
-PARSER = f"pdfplumber {pdfplumber.__version__} r1"
+PARSER = f"pdfplumber {pdfplumber.__version__} r2"
 MAX_PAGES = 2000
 
 
@@ -33,10 +36,18 @@ def parse_file(path: Path, data_dir: Path) -> ParsedDocument:
         document_id=path.stem, sha256=hashlib.sha256(content).hexdigest(), parser=PARSER
     )
     try:
-        with pdfium.PdfDocument(content) as renderer, pdfplumber.open(io.BytesIO(content)) as text:
+        with pdfium.PdfDocument(content) as renderer:
             count = len(renderer)
             if not 0 < count <= MAX_PAGES:
                 document.error = "too many pages" if count else "no pages"
+                return document
+            # Not used as a context manager: closing it builds every page in the file.
+            # The pages are closed one by one below, and the buffer is ours.
+            text = pdfplumber.open(io.BytesIO(content))
+            # The two libraries read the file separately. If they disagree, pdfplumber
+            # could be made to walk far more pages than the limit above allows.
+            if sum(1 for _ in islice(PDFPage.create_pages(text.doc), MAX_PAGES + 1)) != count:
+                document.error = "page counts disagree"
                 return document
             images = data_dir / "pages" / path.stem
             images.mkdir(parents=True, exist_ok=True)
@@ -78,6 +89,24 @@ def _parse_page(
     return page
 
 
+def _is_current(saved: Path, path: Path) -> bool:
+    """Whether a saved result still describes this file and this parser."""
+    try:
+        document = ParsedDocument.model_validate_json(saved.read_bytes())
+    except ValidationError:
+        logger.warning("%s: saved result is damaged, parsing again", path.stem)
+        return False
+    with path.open("rb") as file:
+        digest = hashlib.file_digest(file, "sha256").hexdigest()
+    return document.sha256 == digest and document.parser == PARSER
+
+
+def _save(document: ParsedDocument, target: Path) -> None:
+    part = target.with_name(target.name + ".part")
+    part.write_text(document.model_dump_json(), encoding="utf-8")
+    part.replace(target)
+
+
 def parse_folder(data_dir: Path) -> list[ParsedDocument]:
     """Parse what is new or changed, and return it."""
     output = data_dir / "parsed" / "pdfplumber"
@@ -85,16 +114,16 @@ def parse_folder(data_dir: Path) -> list[ParsedDocument]:
     parsed = []
     for path in sorted((data_dir / "pdfs").glob("*.pdf")):
         target = output / f"{path.stem}.json"
-        if target.is_file():
-            saved = ParsedDocument.model_validate_json(target.read_bytes())
-            with path.open("rb") as file:
-                digest = hashlib.file_digest(file, "sha256").hexdigest()
-            if saved.sha256 == digest and saved.parser == PARSER:
-                continue
+        if target.is_file() and _is_current(target, path):
+            continue
         document = parse_file(path, data_dir)
-        part = target.with_name(target.name + ".part")
-        part.write_text(document.model_dump_json(), encoding="utf-8")
-        part.replace(target)
+        try:
+            _save(document, target)
+        except ValueError as error:  # something in the file cannot be written out
+            logger.warning("%s cannot be saved: %s", path.stem, type(error).__name__)
+            document.pages = []
+            document.error = f"cannot save: {type(error).__name__}"
+            _save(document, target)
         parsed.append(document)
     return parsed
 

@@ -59,7 +59,9 @@ Every parser produces `ParsedDocument` (`core/document.py`): pages, each with bl
 
 - A block's box is left, top, right, bottom as fractions of the page as displayed, so it works at any image size.
 - A page is `ok`, `blank` or `unreadable`. An unreadable page has no blocks, so garbled text is never indexed.
-- A broken file or page is recorded, not raised. Page images are capped at 25 million pixels and documents at 2,000 pages.
+- A broken file or page is recorded, not raised. Page images are capped at 25 million pixels and 10,000 pixels a side, and documents at 2,000 pages.
+- PDFium and pdfminer must report the same page count. `pdfplumber` is never closed as a whole, because closing it builds every page in the file.
+- Text from outside files and responses passes through `utf8_safe`, since half a surrogate pair cannot be saved.
 - Parsed files live in `data/parsed/<parser>/` and are redone only when the PDF or the parser version changes.
 - Parsing runs in the same process for now. Isolating it is Task 25.
 
