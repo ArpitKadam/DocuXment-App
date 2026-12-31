@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from app.core.settings import Settings
+from app.core.settings import AdamsSettings, Settings
 
 
 @pytest.fixture(autouse=True)
@@ -42,3 +42,20 @@ def test_secrets_are_hidden_in_repr(tmp_path: Path) -> None:
 
     assert "pw-one" not in repr(settings)
     assert "key-two" not in repr(settings)
+
+
+def test_downloader_needs_its_key_but_no_database_secret(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("ADAMS_PRIMARY_KEY", raising=False)
+    monkeypatch.delenv("DATA_DIR", raising=False)
+    env_file = tmp_path / "test.env"
+    env_file.write_text("ADAMS_PRIMARY_KEY=test-only-adams\n", encoding="utf-8")
+
+    assert (
+        AdamsSettings(_env_file=env_file).adams_primary_key.get_secret_value() == "test-only-adams"
+    )
+
+    env_file.write_text("", encoding="utf-8")
+    with pytest.raises(ValidationError, match="adams_primary_key"):
+        AdamsSettings(_env_file=env_file)

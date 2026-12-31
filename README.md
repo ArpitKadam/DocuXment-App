@@ -2,7 +2,7 @@
 
 A retrieval-augmented question answering system over US nuclear plant oversight records from the NRC's public ADAMS library. Every answer will cite the exact page it came from.
 
-**This is a rebuild in progress.** So far there is the skeleton: an API with a health check, its two databases, tests and CI. Nothing answers questions yet.
+**This is a rebuild in progress.** So far there is an API with a health check, its two databases, tests, CI and a document downloader. Nothing answers questions yet.
 
 ## Run it
 
@@ -14,6 +14,16 @@ curl http://127.0.0.1:8000/api/health
 ```
 
 PostgreSQL sets its password the first time it starts. To change it later, remove the old data with `docker compose --env-file .env -f infra/compose.yaml down -v`.
+
+## Get the pilot documents
+
+Set `ADAMS_PRIMARY_KEY` in `.env` (free from the [ADAMS developer portal](https://adams-api-developer.nrc.gov/)), then:
+
+```sh
+uv run python -m app.ingestion.pilot
+```
+
+It saves about 30 PDFs and `manifest.json` under `data/`, which Git ignores. Running it again downloads only what is missing.
 
 ## Develop
 

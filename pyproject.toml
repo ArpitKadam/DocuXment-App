@@ -8,6 +8,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.170.8",
+    "httpx>=0.29.0",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "qdrant-client>=1.21.0",

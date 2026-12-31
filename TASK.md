@@ -4,7 +4,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
 
 **How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Tasks 1 and 2 done. Task 3 not started.
+**Status:** Tasks 1 to 3 done. Task 4 not started.
 
 ## Every task must
 
@@ -40,7 +40,7 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 ## Phase 1: pilot
 
-- [ ] **Task 3. ADAMS downloader.** Search, manifest, and slow, resumable downloads for about 30 varied PDFs.
+- [x] **Task 3. ADAMS downloader.** Search, manifest, and slow, resumable downloads for about 30 varied PDFs.
   *Done when:* a second run downloads nothing new, and an interrupted run continues correctly.
 - [ ] **Task 4. Shared document format and fast parser.** Page images, page scoring, and pdfplumber output with positions.
   *Done when:* every pilot page has blocks or is marked unreadable, text positions line up with the page image, and parser snapshots are in CI.
