@@ -63,6 +63,10 @@ All run on a 4 GB laptop GPU. Speed and memory only; search quality is not measu
 
 A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB of memory. [Full results and method](docs/evaluation/local-models.md).
 
+## Gemini check
+
+`gemini-3.5-flash-lite` handles a tool call, a JSON schema and streaming in one request: first text after 0.84 s, $0.00018 for the two-turn test (one small run). Every call goes through a hard $25 spend cap. [Details](docs/evaluation/gemini-check.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.
