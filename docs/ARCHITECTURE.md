@@ -19,6 +19,7 @@ evaluation/parsing/  run.py, measure.py, sample pages, saved results
 backend/localmodels/  a fourth uv project: model catalog, download, GPU worker
 evaluation/localmodels/  run.py, cluster.py, batches.py, saved results
 evaluation/gemini/  check.py (a real call) and its saved responses
+evaluation/pilot/  corpus size search and pilot page statistics
 backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), compose.cluster.yaml (three Qdrant nodes), backend.Dockerfile

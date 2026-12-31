@@ -4,7 +4,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
 
 **How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Tasks 1 to 7 done. Task 8 not started.
+**Status:** Tasks 1 to 7 done. Task 8: report written, waiting for the owner's approval.
 
 ## Every task must
 

@@ -40,6 +40,12 @@ def _as_text(value: Any) -> Any:
     return "" if value is None else value
 
 
+def _as_count(value: Any) -> int | None:
+    text = str(value)
+    return int(text) if text.isdigit() else None
+
+
+Count = Annotated[int | None, BeforeValidator(_as_count)]
 Safe = Annotated[str, AfterValidator(utf8_safe)]
 Text = Annotated[Safe, BeforeValidator(_as_text)]
 Texts = Annotated[list[Safe], BeforeValidator(_as_list)]
@@ -62,6 +68,7 @@ class Document(BaseModel):
     docket_numbers: Texts = _field("DocketNumber", "docket_numbers", default_factory=list)
     report_numbers: Texts = _field("DocumentReportNumber", "report_numbers", default_factory=list)
     url: Text = _field("Url", "url", default="")
+    estimated_pages: Count = _field("EstimatedPageCount", "estimated_pages", default=None)
 
 
 class AdamsSearch:
@@ -84,6 +91,7 @@ class AdamsSearch:
         end: date,
         limit: int,
         docket: str | None = None,
+        max_pages: int = MAX_PAGES,
     ) -> list[Document]:
         """Up to `limit` documents of exactly this type, oldest first."""
         dates = f"(DocumentDate ge '{start.isoformat()}' and DocumentDate le '{end.isoformat()}')"
@@ -96,7 +104,7 @@ class AdamsSearch:
 
         found: list[Document] = []
         skip = 0
-        for _ in range(MAX_PAGES):
+        for _ in range(max_pages):
             results = self._page(filters, skip)
             for result in results:
                 try:

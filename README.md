@@ -67,6 +67,10 @@ A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB
 
 `gemini-3.5-flash-lite` handles a tool call, a JSON schema and streaming in one request: first text after 0.84 s, $0.00018 for the two-turn test (one small run). Every call goes through a hard $25 spend cap. [Details](docs/evaluation/gemini-check.md).
 
+## Pilot
+
+32 documents (561 pages): 96% of pages had a readable text layer. The proposed corpus is about 1,900 NRC documents and 39,000 pages across ten plant sites. [Pilot report](docs/evaluation/pilot-report.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.
