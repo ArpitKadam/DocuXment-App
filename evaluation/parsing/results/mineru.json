@@ -1,0 +1,109 @@
+{
+  "parser": "mineru",
+  "free_ram_gb_before": 8.6,
+  "pages": 40,
+  "parsed": 23,
+  "failures": [
+    {
+      "document_id": "ML21316A055",
+      "page": 23,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[1] against { binding: 1, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML21316A055",
+      "page": 24,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML21316A055",
+      "page": 27,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[1] against { binding: 1, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML21316A055",
+      "page": 30,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While encoding [CommandEncoder (unlabeled)].ClearBuffer([Invalid Buffer (unlabeled)], 0, 8388608).\n - While finishing [CommandEncoder (unlabeled)].\n"
+    },
+    {
+      "document_id": "ML21316A055",
+      "page": 33,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML21326A099",
+      "page": 1,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML22006A232",
+      "page": 1,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML22011A160",
+      "page": 2,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While encoding [CommandEncoder (unlabeled)].ClearBuffer([Invalid Buffer (unlabeled)], 0, 4194304).\n - While finishing [CommandEncoder (unlabeled)].\n"
+    },
+    {
+      "document_id": "ML22348A005",
+      "page": 21,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[2] against { binding: 2, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML22348A005",
+      "page": 42,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[2] against { binding: 2, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML22349A647",
+      "page": 1,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML22349A647",
+      "page": 62,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While encoding [CommandEncoder (unlabeled)].ClearBuffer([Invalid Buffer (unlabeled)], 0, 8388608).\n - While finishing [CommandEncoder (unlabeled)].\n"
+    },
+    {
+      "document_id": "ML23047A033",
+      "page": 4,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[1] against { binding: 1, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML24117A127",
+      "page": 2,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML24138A030",
+      "page": 4,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[2] against { binding: 2, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML25015A030",
+      "page": 11,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[2] against { binding: 2, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    },
+    {
+      "document_id": "ML25050A112",
+      "page": 8,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : WebGPU error scope failed. type=2. [Invalid Buffer (unlabeled)] is invalid due to a previous error.\n - While validating entries[3] against { binding: 3, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::Storage, minBindingSize: 0, hasDynamicOff"
+    }
+  ],
+  "load_seconds": 1.469,
+  "seconds_per_page": {
+    "mean": 4.9,
+    "median": 0.89,
+    "max": 42.83
+  },
+  "total_seconds": 164.8,
+  "peak_ram_gb": 3.25,
+  "peak_private_gb": 6.37,
+  "peak_gpu_gb": 3.57,
+  "device": "gpu",
+  "versions": {
+    "mineru": "4.5.8",
+    "tier": "standard"
+  },
+  "exit_code": 0
+}

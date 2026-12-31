@@ -27,7 +27,7 @@ module-root = "backend/src"
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
-pythonpath = ["backend/tests"]
+pythonpath = ["backend/tests", "evaluation"]
 # Only this machine is reachable from tests, so an accidental outside call fails.
 addopts = ["--allow-hosts=127.0.0.1,::1,localhost", "--strict-markers", "--import-mode=importlib"]
 # Expected: the test databases are plain HTTP on this machine.
@@ -47,17 +47,19 @@ select = ["E", "F", "W", "I", "UP", "B", "S", "SIM"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["backend/src", "backend/tests"]
-mypy_path = "backend/tests"
+files = ["backend/src", "backend/tests", "evaluation"]
+mypy_path = ["backend/tests", "backend/parsers", "evaluation"]
 plugins = ["pydantic.mypy"]
 
 [dependency-groups]
 dev = [
     "httpx2>=2.18.4",
     "mypy>=2.5.0",
+    "psutil>=7.2.2",
     "pytest>=9.2.0",
     "pytest-socket>=0.8.1",
     "ruff>=0.17.8",
+    "types-psutil>=7.2.2.20261223",
 ]
 
 [[tool.mypy.overrides]]

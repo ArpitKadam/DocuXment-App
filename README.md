@@ -33,6 +33,10 @@ uv run python -m app.ingestion.parse
 
 Results go to `data/parsed/` and `data/pages/`. This is the fast parser: it reads the text layer only, so scanned pages are marked unreadable for now.
 
+## Parser benchmark
+
+Docling, MinerU and PaddleOCR-VL are measured against the fast parser on the same pages: [speed, memory and failures](docs/evaluation/parsing-cost.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.

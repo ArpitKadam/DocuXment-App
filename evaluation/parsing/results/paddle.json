@@ -1,0 +1,23 @@
+{
+  "parser": "paddle",
+  "free_ram_gb_before": 7.3,
+  "pages": 40,
+  "parsed": 40,
+  "failures": [],
+  "load_seconds": 28.281,
+  "seconds_per_page": {
+    "mean": 62.87,
+    "median": 52.2,
+    "max": 358.12
+  },
+  "total_seconds": 2547.4,
+  "peak_ram_gb": 6.39,
+  "peak_private_gb": 13.65,
+  "peak_gpu_gb": 3.65,
+  "device": "gpu",
+  "versions": {
+    "paddleocr": "3.8.0",
+    "paddle": "3.3.1"
+  },
+  "exit_code": 0
+}
