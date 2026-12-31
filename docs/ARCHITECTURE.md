@@ -11,7 +11,7 @@ backend/src/app/
   core/       settings.py (configuration), health.py (database checks), document.py (parser output), http.py (retries)
   api/        main.py (the FastAPI app)
   agent/      gemini.py (the Gemini client), spend.py (cost records and the cap)
-  ingestion/  adams.py (search), download.py (files and manifest), pilot.py (entry point)
+  ingestion/  adams.py (search), download.py (files and manifest), pilot.py and corpus.py (entry points)
               parse.py (entry point), pdfplumber_parser.py, render.py, score.py
               adapters.py (heavy parsers' output into blocks)
 backend/parsers/  protocol.py, and one uv project each for docling/, mineru/, paddle/
@@ -19,6 +19,7 @@ evaluation/parsing/  run.py, measure.py, sample pages, saved results
 backend/localmodels/  a fourth uv project: model catalog, download, GPU worker
 evaluation/localmodels/  run.py, cluster.py, batches.py, saved results
 evaluation/gemini/  check.py (a real call) and its saved responses
+evaluation/corpus/ results of the full download
 evaluation/pilot/  corpus size search and pilot page statistics
 backend/tests/
   unit/  hermetic/  regression/  redteam/
