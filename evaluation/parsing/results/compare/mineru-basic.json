@@ -1,0 +1,23 @@
+{
+  "parser": "mineru-basic",
+  "free_ram_gb_before": 5.2,
+  "pages": 300,
+  "parsed": 300,
+  "failures": [],
+  "load_seconds": 1.688,
+  "seconds_per_page": {
+    "mean": 1.42,
+    "median": 1.06,
+    "max": 15.89
+  },
+  "total_seconds": 429.9,
+  "peak_ram_gb": 3.05,
+  "peak_private_gb": 6.58,
+  "peak_gpu_gb": 2.6,
+  "device": "gpu",
+  "versions": {
+    "mineru": "4.5.8",
+    "tier": "basic"
+  },
+  "exit_code": 0
+}

@@ -107,7 +107,7 @@ Documents and page images are never committed, because some were written by plan
 
 ### One shared output format
 
-Docling, MinerU and PaddleOCR-VL each run in their own environment, because their dependencies conflict (two of them bring different OpenCV packages). The app calls them as separate programs.
+Docling and MinerU each run in their own environment, because their dependencies conflict. The app calls them as separate programs.
 
 Every parser produces the same structure: document, page, then blocks. A block has a type (text, heading, table, figure), its content, reading order, and its position on the page. Citations and highlighting depend on those positions.
 
@@ -122,10 +122,10 @@ A quick check scores each page on its text layer, garbled characters, image cove
 | pdfplumber | Rule-based baseline |
 | Docling | Layout and tables, with positions |
 | MinerU | Layout, OCR and tables |
-| PaddleOCR-VL | Difficult scans; may not fit in 4 GB of GPU memory |
+| PaddleOCR-VL | Dropped on 2026-12-31: 52 s a page in the 40-page test, too slow for this project or production |
 | Gemini | Paid comparison only |
 
-All five run on the same **300 pages**, balanced across clean text, tables, figures and old scans. Full transcriptions would take too long to create, so each page gets about five factual checks, such as "this table cell belongs to this row" or "this sentence comes before that one". Checks are written from the page image, never from a parser's output.
+The other four run on the same **300 pages**, balanced across clean text, tables, figures and old scans. Full transcriptions would take too long to create, so each page gets about five factual checks, such as "this table cell belongs to this row" or "this sentence comes before that one". Checks are written from the page image, never from a parser's output.
 
 We report the pass rate by page type, pages per minute, peak memory and cost.
 

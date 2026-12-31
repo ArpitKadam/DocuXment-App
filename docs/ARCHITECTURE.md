@@ -15,7 +15,7 @@ backend/src/app/
               parse.py (entry point), pdfplumber_parser.py, render.py, score.py
               adapters.py (heavy parsers' output into blocks)
 backend/parsers/  protocol.py, and one uv project each for docling/, mineru/, paddle/
-evaluation/parsing/  run.py, measure.py, sample pages, saved results
+evaluation/parsing/  cost runs (run.py, measure.py) and the 300-page comparison (sample.py, checks.py, gemini_run.py, score.py, make_review.py)
 backend/localmodels/  a fourth uv project: model catalog, download, GPU worker
 evaluation/localmodels/  run.py, cluster.py, batches.py, saved results
 evaluation/gemini/  check.py (a real call) and its saved responses
@@ -78,7 +78,7 @@ Every parser produces `ParsedDocument` (`core/document.py`): pages, each with bl
 
 Docling, MinerU and PaddleOCR-VL pull in large libraries that conflict with each other, so each has its own environment under `backend/parsers/` and runs as a separate program. A worker writes one JSON line per page holding the library's own output, so a crash keeps the finished pages. `ingestion/adapters.py` turns that output into blocks; it treats it as untrusted (table spans are capped) and is tested in CI without the libraries.
 
-They are used only by the benchmark so far. Which one parses which page is Task 11. Measured cost: [parsing-cost.md](evaluation/parsing-cost.md).
+They are used only by the benchmark so far. Which one parses which page is Task 11. Measured cost: [parsing-cost.md](evaluation/parsing-cost.md); reading quality: [parser-comparison.md](evaluation/parser-comparison.md). PaddleOCR-VL is not used.
 
 ## Local models
 
@@ -89,7 +89,7 @@ Embedding and reranking models live in `backend/localmodels/`, a separate enviro
 `agent/gemini.py` is the only code that calls Gemini. It uses the Interactions REST API through `httpx`, not Google's SDK, so nothing retries or continues a call without the app knowing.
 
 - Every request sends `store: false`; the caller keeps the history and appends the model's steps unchanged, thought signatures included.
-- Before each attempt, `spend.py` reserves the worst possible cost in PostgreSQL (one byte of request counted as one token, plus the full output limit). If that would pass the cap, nothing is sent. The real cost replaces it afterwards.
+- Before each attempt, `spend.py` reserves the worst possible cost in PostgreSQL (one byte of request text counted as one token, 5,000 tokens for each image, plus the full output limit). If that would pass the cap, nothing is sent. The real cost replaces it afterwards.
 - A call that may have been billed but never finished stays charged at the worst case. Refused and unconnected calls cost nothing.
 - The record lives in the PostgreSQL volume. Deleting the volume resets the count, so keep a budget alert on the Google account too.
 - Saved responses are keyed by the whole request and are for benchmarks only.

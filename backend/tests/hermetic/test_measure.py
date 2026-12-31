@@ -112,3 +112,26 @@ def test_the_workers_shared_loop_reports_each_page(tmp_path: Path) -> None:
     assert summary["failures"] == [
         {"document_id": "ML24001A001", "page": 2, "error": "ValueError: cannot read"}
     ]
+
+
+def test_a_resumed_run_parses_only_what_is_missing(tmp_path: Path) -> None:
+    worker = tmp_path / "worker.py"
+    worker.write_text(
+        "import json, sys\n"
+        "job = json.load(open(sys.argv[1]))\n"
+        "with open(sys.argv[2], 'a') as out:\n"
+        "    for p in job['pages']:\n"
+        "        line = {'type': 'page', 'seconds': 1, 'native': len(job['pages'])}\n"
+        "        out.write(json.dumps(line | p) + '\\n')\n",
+        encoding="utf-8",
+    )
+    command = [sys.executable, str(worker)]
+    pages = [{"document_id": "a", "page": number} for number in (1, 2, 3)]
+    measure(command, pages[:1], tmp_path / "out", timeout=60)
+
+    summary = measure(command, pages, tmp_path / "out", timeout=60, resume=True)
+
+    assert summary["parsed"] == 3
+    # The second run was given two pages; the first page's result was kept.
+    assert (tmp_path / "out" / "a_0001.json").read_text() == "1"
+    assert (tmp_path / "out" / "a_0002.json").read_text() == "2"

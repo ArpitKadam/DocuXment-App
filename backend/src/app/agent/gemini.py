@@ -24,6 +24,8 @@ URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 INPUT_PRICE, CACHED_PRICE, OUTPUT_PRICE = Decimal("0.30"), Decimal("0.03"), Decimal("2.50")
 MILLION = 1_000_000
 NOTHING = (0, 0, 0, 0)
+# More than any image costs: the highest documented setting is 2,240 tokens.
+IMAGE_TOKENS = 5000
 
 
 class FunctionCall(BaseModel):
@@ -54,6 +56,25 @@ def cost(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> Decim
     ) / MILLION
 
 
+def most_input_tokens(body: dict[str, Any]) -> int:
+    """No fewer than the request holds: a token is at least one byte of text."""
+    images = 0
+
+    def without_images(value: Any) -> Any:
+        nonlocal images
+        if isinstance(value, list):
+            return [without_images(item) for item in value]
+        if not isinstance(value, dict):
+            return value
+        if value.get("type") == "image" and "data" in value:
+            images += 1
+            return {**value, "data": ""}
+        return {key: without_images(item) for key, item in value.items()}
+
+    text = json.dumps(without_images(body)).encode()
+    return len(text) + images * IMAGE_TOKENS
+
+
 class _Stream:
     """Puts the steps back together from server-sent events."""
 
@@ -77,7 +98,9 @@ class _Stream:
         elif kind == "interaction.completed":
             self.finished = event["interaction"]
         elif kind == "error":
-            raise FetchError("Gemini reported an error while answering")
+            detail = event.get("error") or {}
+            reason = f"{detail.get('code', '')}: {detail.get('message', '')}"[:300]
+            raise FetchError(f"Gemini reported an error while answering ({reason})")
 
     def _delta(self, index: int, delta: dict[str, Any]) -> None:
         step = self.steps.setdefault(index, {"type": "model_output"})
@@ -157,8 +180,7 @@ class Gemini:
                 on_text(reply.text)
             return reply
 
-        # A token is at least one byte, so this cannot be less than the real cost.
-        worst_case = cost(len(json.dumps(body).encode()), max_output_tokens)
+        worst_case = cost(most_input_tokens(body), max_output_tokens)
         reply = retrying(lambda: self._send(body, purpose, worst_case, on_text), self._sleep)
         if saved:
             saved.parent.mkdir(parents=True, exist_ok=True)
@@ -203,6 +225,8 @@ class Gemini:
             if stream.text:  # part of the answer is already out, so do not start again
                 raise FetchError(f"stream broke: {type(error).__name__}") from error
             raise
+        except FetchError as error:  # its text comes from outside, so hide the key
+            raise FetchError(self._hide_key(str(error))) from None
         except (ValueError, KeyError, TypeError, ValidationError) as error:
             raise FetchError(f"unreadable response: {type(error).__name__}") from error
         if stream.finished is None:
@@ -230,6 +254,9 @@ class Gemini:
             cost_usd=spent,
         )
 
+    def _hide_key(self, text: str) -> str:
+        return text.replace(self._key.get_secret_value(), "[key]")
+
     def _refused(self, response: httpx.Response) -> None:
         if response.status_code in TRANSIENT_STATUSES:
             check_status(response)
@@ -238,5 +265,5 @@ class Gemini:
             detail = str(response.json()["error"]["message"])[:300]
         except (ValueError, KeyError, TypeError):
             detail = ""
-        detail = detail.replace(self._key.get_secret_value(), "[key]")
+        detail = self._hide_key(detail)
         raise FetchError(f"HTTP {response.status_code}: {detail}".rstrip(": "))

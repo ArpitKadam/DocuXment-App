@@ -57,14 +57,39 @@ def _stop(process: psutil.Process) -> None:
             member.kill()
 
 
+def _read_lines(results: Path) -> list[dict[str, Any]]:
+    lines = []
+    if results.is_file():
+        for text in results.read_text(encoding="utf-8").splitlines():
+            try:
+                lines.append(json.loads(text))
+            except json.JSONDecodeError:  # a line cut short by a crash
+                continue
+    return lines
+
+
+def _finished(lines: list[dict[str, Any]]) -> dict[tuple[str, int], dict[str, Any]]:
+    return {(line["document_id"], line["page"]): line for line in lines if line["type"] == "page"}
+
+
 def measure(
-    command: list[str], pages: list[dict[str, Any]], out: Path, timeout: float
+    command: list[str],
+    pages: list[dict[str, Any]],
+    out: Path,
+    timeout: float,
+    resume: bool = False,
 ) -> dict[str, Any]:
-    if out.exists():
+    """With `resume`, pages that already succeeded are kept and not parsed again."""
+    if out.exists() and not resume:
         shutil.rmtree(out)
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
     job, results = out / "job.json", out / "results.jsonl"
-    job.write_text(json.dumps({"pages": pages}), encoding="utf-8")
+    done = {key for key, line in _finished(_read_lines(results)).items() if "error" not in line}
+    todo = [page for page in pages if (page["document_id"], page["page"]) not in done]
+    job.write_text(json.dumps({"pages": todo}), encoding="utf-8")
+    if results.is_file():  # start on a new line even after a line cut short
+        with results.open("a", encoding="utf-8") as file:
+            file.write("\n")
 
     gpu_before = _gpu_bytes()
     peak_resident = peak_private = peak_gpu = 0
@@ -92,17 +117,9 @@ def measure(
             time.sleep(SAMPLE_SECONDS)
     elapsed = time.monotonic() - started
 
-    lines = []
-    if results.is_file():
-        for text in results.read_text(encoding="utf-8").splitlines():
-            try:
-                lines.append(json.loads(text))
-            except json.JSONDecodeError:  # a line cut short by a crash
-                continue
+    lines = _read_lines(results)
     ready: dict[str, Any] = next((line for line in lines if line["type"] == "ready"), {})
-    finished = {
-        (line["document_id"], line["page"]): line for line in lines if line["type"] == "page"
-    }
+    finished = _finished(lines)
 
     seconds, failures = [], []
     for page in pages:
