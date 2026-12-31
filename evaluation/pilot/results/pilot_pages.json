@@ -1,0 +1,34 @@
+{
+  "documents": 32,
+  "pages": 561,
+  "status": {
+    "ok": 538,
+    "unreadable": 23
+  },
+  "unreadable_reasons": {
+    "no text layer": 12,
+    "garbled text layer": 11
+  },
+  "unreadable_by_year": {
+    "2020": 12,
+    "2022": 11
+  },
+  "pages_by_year": {
+    "2000": 44,
+    "2019": 47,
+    "2020": 54,
+    "2021": 148,
+    "2022": 87,
+    "2023": 152,
+    "2024": 8,
+    "2025": 21
+  },
+  "pages_with_table": 87,
+  "pages_with_figure": 42,
+  "mean_characters_per_readable_page": 2124,
+  "megabytes": {
+    "pdfs": 39.6,
+    "pages": 200.8,
+    "parsed": 1.8
+  }
+}

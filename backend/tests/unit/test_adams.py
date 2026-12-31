@@ -116,3 +116,18 @@ def test_permanent_errors_are_not_retried() -> None:
         retrying(call, lambda _: None)
 
     assert len(attempts) == 1
+
+
+def test_reads_the_page_count_and_tolerates_junk() -> None:
+    def pages(value: object) -> int | None:
+        return Document.model_validate(
+            {"AccessionNumber": "ML24001A001", "EstimatedPageCount": value}
+        ).estimated_pages
+
+    assert (pages(12), pages("7"), pages(None), pages("unknown"), pages(-1)) == (
+        12,
+        7,
+        None,
+        None,
+        None,
+    )

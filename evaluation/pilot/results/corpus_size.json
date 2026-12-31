@@ -1,0 +1,102 @@
+{
+  "searched": "2026-12-31",
+  "from": "2019-01-01",
+  "to": "2025-12-31",
+  "documents": 1917,
+  "pages": 31456,
+  "cut_short": [],
+  "by_type": {
+    "Inspection Report": {
+      "documents": 777,
+      "pages": 11645,
+      "no_page_count": 161
+    },
+    "Licensee Event Report (LER)": {
+      "documents": 223,
+      "pages": 613,
+      "no_page_count": 115
+    },
+    "License-Operating (New/Renewal/Amendments) DKT 50": {
+      "documents": 329,
+      "pages": 10493,
+      "no_page_count": 63
+    },
+    "Safety Evaluation": {
+      "documents": 254,
+      "pages": 2598,
+      "no_page_count": 69
+    },
+    "NRC Information Notice": {
+      "documents": 45,
+      "pages": 315,
+      "no_page_count": 2
+    },
+    "NRC Regulatory Issue Summary": {
+      "documents": 28,
+      "pages": 170,
+      "no_page_count": 1
+    },
+    "Regulatory Guide": {
+      "documents": 261,
+      "pages": 5622,
+      "no_page_count": 15
+    }
+  },
+  "by_site": {
+    "Arkansas Nuclear One": {
+      "documents": 154,
+      "pages": 2441,
+      "no_page_count": 39
+    },
+    "Brunswick": {
+      "documents": 126,
+      "pages": 2163,
+      "no_page_count": 21
+    },
+    "Columbia": {
+      "documents": 122,
+      "pages": 1583,
+      "no_page_count": 29
+    },
+    "Davis-Besse": {
+      "documents": 119,
+      "pages": 1515,
+      "no_page_count": 43
+    },
+    "Diablo Canyon": {
+      "documents": 120,
+      "pages": 1519,
+      "no_page_count": 29
+    },
+    "LaSalle": {
+      "documents": 164,
+      "pages": 3722,
+      "no_page_count": 54
+    },
+    "Palo Verde": {
+      "documents": 148,
+      "pages": 1939,
+      "no_page_count": 41
+    },
+    "South Texas": {
+      "documents": 128,
+      "pages": 1532,
+      "no_page_count": 37
+    },
+    "Vogtle": {
+      "documents": 311,
+      "pages": 5754,
+      "no_page_count": 72
+    },
+    "Watts Bar": {
+      "documents": 191,
+      "pages": 3181,
+      "no_page_count": 43
+    },
+    "guidance": {
+      "documents": 334,
+      "pages": 6107,
+      "no_page_count": 18
+    }
+  }
+}
