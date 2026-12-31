@@ -110,7 +110,9 @@ jobs:
       - name: Scan dependencies for known vulnerabilities
         run: |
           uv export --locked --all-groups --no-emit-project --output-file "$RUNNER_TEMP/requirements.txt" > /dev/null
-          uvx pip-audit@2.10.1 --require-hashes --disable-pip --requirement "$RUNNER_TEMP/requirements.txt"
+          # CVE-2026-137940: Pillow ImageMath crash, no fixed release yet, and ImageMath is not used
+          # here. Remove this --ignore-vuln once Pillow ships a fix.
+          uvx pip-audit@2.10.1 --require-hashes --disable-pip --requirement "$RUNNER_TEMP/requirements.txt" --ignore-vuln CVE-2026-137940
 
   # One check to require in branch protection.
   all-checks:
