@@ -2,9 +2,9 @@
 
 The pilot put 32 documents (561 pages) through download, parsing and embedding. This report replaces the design's estimates with what was measured, and proposes the plant sites and targets.
 
-**Status: waiting for the owner's approval. Targets are locked once approved.**
+**Status: approved by the owner on 2026-12-31. The targets are now locked.**
 
-## Decisions to approve
+## Approved decisions
 
 1. **The ten plant sites below**, 2019 to 2025, plus NRC guidance: 1,917 documents, about 39,000 pages.
 2. **About 150 extra documents from 2000**, for older layouts and scans.
@@ -68,7 +68,7 @@ Each is a measured rate multiplied by 39,000 pages. Chunk counts depend on the c
 
 The "fifth of pages" is an assumption about what the router will send to a heavy parser: unreadable pages plus most pages with tables or figures.
 
-## Targets: keep all of them
+## Targets: all kept
 
 | Target | What the pilot showed |
 |---|---|
