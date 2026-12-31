@@ -4,7 +4,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
 
 **How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Tasks 1 to 5 done. Task 6 not started.
+**Status:** Tasks 1 to 6 done. Task 7 not started.
 
 ## Every task must
 
@@ -46,7 +46,7 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
   *Done when:* every pilot page has blocks or is marked unreadable, text positions line up with the page image, and parser snapshots are in CI.
 - [x] **Task 5. Heavy parsers.** Docling, MinerU and PaddleOCR-VL, each in its own environment.
   *Done when:* speed, peak memory and failures are recorded for each parser on the same pages.
-- [ ] **Task 6. Local model check.** Three embedding models, fermi and three rerankers on this laptop, plus memory use of a three-node Qdrant cluster.
+- [x] **Task 6. Local model check.** Three embedding models, fermi and three rerankers on this laptop, plus memory use of a three-node Qdrant cluster.
   *Done when:* speed and peak memory are recorded for each, and anything that does not fit is identified.
 - [ ] **Task 7. Gemini client.** Spend cap, saved responses, retries, and a check that JSON output, tool use and streaming work together on the chosen model.
   *Done when:* tests prove that no call is sent once the cap is reached. Expected spend: under $0.10.

@@ -15,9 +15,11 @@ backend/src/app/
               adapters.py (heavy parsers' output into blocks)
 backend/parsers/  protocol.py, and one uv project each for docling/, mineru/, paddle/
 evaluation/parsing/  run.py, measure.py, sample pages, saved results
+backend/localmodels/  a fourth uv project: model catalog, download, GPU worker
+evaluation/localmodels/  run.py, cluster.py, batches.py, saved results
 backend/tests/
   unit/  hermetic/  regression/  redteam/
-infra/        compose.yaml (run), compose.test.yaml (tests), backend.Dockerfile
+infra/        compose.yaml (run), compose.test.yaml (tests), compose.cluster.yaml (three Qdrant nodes), backend.Dockerfile
 .github/      CI workflow
 docs/         design, architecture, task plans, evaluation reports
 pyproject.toml, uv.lock   Python project; .venv is created beside them
@@ -73,6 +75,10 @@ Every parser produces `ParsedDocument` (`core/document.py`): pages, each with bl
 Docling, MinerU and PaddleOCR-VL pull in large libraries that conflict with each other, so each has its own environment under `backend/parsers/` and runs as a separate program. A worker writes one JSON line per page holding the library's own output, so a crash keeps the finished pages. `ingestion/adapters.py` turns that output into blocks; it treats it as untrusted (table spans are capped) and is tested in CI without the libraries.
 
 They are used only by the benchmark so far. Which one parses which page is Task 11. Measured cost: [parsing-cost.md](evaluation/parsing-cost.md).
+
+## Local models
+
+Embedding and reranking models live in `backend/localmodels/`, a separate environment so PyTorch stays out of the API image. For now they are used only by the benchmark, through the parser workers' protocol. Measured cost: [local-models.md](evaluation/local-models.md).
 
 ## CI
 

@@ -48,7 +48,7 @@ select = ["E", "F", "W", "I", "UP", "B", "S", "SIM"]
 python_version = "3.12"
 strict = true
 files = ["backend/src", "backend/tests", "evaluation"]
-mypy_path = ["backend/tests", "backend/parsers", "evaluation"]
+mypy_path = ["backend/tests", "backend/parsers", "backend/localmodels", "evaluation"]
 plugins = ["pydantic.mypy"]
 
 [dependency-groups]

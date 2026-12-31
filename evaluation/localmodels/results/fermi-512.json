@@ -1,0 +1,31 @@
+{
+  "model": "fermi-512",
+  "repository": "atomic-canyon/fermi-512",
+  "kind": "sparse",
+  "timings": {
+    "query": {
+      "batches": 10,
+      "median_seconds": 0.031,
+      "worst_seconds": 0.516,
+      "items_per_second": 13.3,
+      "terms": 33
+    },
+    "documents": {
+      "batches": 16,
+      "median_seconds": 0.218,
+      "worst_seconds": 0.422,
+      "items_per_second": 33.4,
+      "terms": 215
+    }
+  },
+  "failures": [],
+  "load_seconds": 16.469,
+  "peak_ram_gb": 1.2,
+  "peak_gpu_gb": 1.7,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}

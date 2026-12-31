@@ -1,0 +1,31 @@
+{
+  "model": "granite-small",
+  "repository": "ibm-granite/granite-embedding-small-english-r2",
+  "kind": "embed",
+  "timings": {
+    "query": {
+      "batches": 10,
+      "median_seconds": 0.032,
+      "worst_seconds": 0.907,
+      "items_per_second": 8.1,
+      "dimensions": 384
+    },
+    "documents": {
+      "batches": 16,
+      "median_seconds": 0.062,
+      "worst_seconds": 0.203,
+      "items_per_second": 113.8,
+      "dimensions": 384
+    }
+  },
+  "failures": [],
+  "load_seconds": 45.0,
+  "peak_ram_gb": 1.41,
+  "peak_gpu_gb": 0.34,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}
