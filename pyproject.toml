@@ -1,0 +1,56 @@
+[project]
+name = "docuxment"
+version = "0.1.0"
+description = "Question answering over NRC ADAMS records, with a page citation for every claim."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.170.8",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "qdrant-client>=1.21.0",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = "backend/src"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+# Only this machine is reachable from tests, so an accidental outside call fails.
+addopts = ["--allow-hosts=127.0.0.1,::1,localhost", "--strict-markers", "--import-mode=importlib"]
+# Expected: the test databases are plain HTTP on this machine.
+filterwarnings = ["ignore:Api key is used with an insecure connection"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**" = ["S101", "S105", "S106", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["backend/src", "backend/tests"]
+plugins = ["pydantic.mypy"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-socket>=0.8.1",
+    "ruff>=0.17.8",
+]

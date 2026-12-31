@@ -4,7 +4,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
 
 **How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Task 1 done. Task 2 not started.
+**Status:** Tasks 1 and 2 done. Task 3 not started.
 
 ## Every task must
 
@@ -16,7 +16,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
    - **Red team:** anything that accepts outside content or controls access
 3. Run all tests without internet, API keys, a GPU or model downloads.
 4. Pass **every test in CI on the pull request** before it is merged.
-5. Update `docs/EXPLANATION.md`, and `docs/ARCHITECTURE.md` if the structure changed.
+5. Update `docs/ARCHITECTURE.md` if the structure changed.
 
 Benchmarks that need real models or paid Gemini calls are started by hand and save their results. CI checks against those saved results.
 
@@ -24,9 +24,7 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 | What | Needed before |
 |---|---|
-| Add `HF_TOKEN`, `POSTGRES_PASSWORD` and `QDRANT_API_KEY` to `.env` | Task 2 |
-| Start Docker Desktop | Task 2 |
-| Turn on the GitHub rule that blocks merging until CI passes | End of Task 2 |
+| Turn on the GitHub rule that requires the `all-checks` CI job | Now |
 | Approve the plant sites, and adjust targets if needed (once only) | End of Task 8 |
 | Verify parser checks for 50 pages | During Task 10 |
 | Verify 300 golden questions, in batches | From Task 12; finished before Task 31 |
@@ -37,7 +35,7 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 - [x] **Task 1. Remove the old project.** Delete the old code and data, update `.gitignore`, add the Apache 2.0 licence and a short temporary README.
   *Done when:* only the new files remain, a secret scan is clean, and the clean history is pushed.
-- [ ] **Task 2. Project skeleton, tests and CI.** Python 3.12 with uv, settings, PostgreSQL and Qdrant in Docker, a health endpoint, the four test groups, blocked internet access in tests, and GitHub Actions.
+- [x] **Task 2. Project skeleton, tests and CI.** Python 3.12 with uv, settings, PostgreSQL and Qdrant in Docker, a health endpoint, the four test groups, blocked internet access in tests, and GitHub Actions.
   *Done when:* CI is green on a pull request, a deliberate outside connection fails its test, and `/api/health` reports both databases as working.
 
 ## Phase 1: pilot

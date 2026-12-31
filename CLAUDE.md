@@ -30,7 +30,7 @@ Work on one task from `TASK.md` at a time. A task may take several branches and 
 - Every test runs in CI on every pull request.
 - Business logic does not depend on the API or the UI.
 - Make the smallest change that works, reuse before adding, and justify every new dependency.
-- Documents live in `docs/`, except `README.md`, `TASK.md` and `CLAUDE.md`. After each task, update `docs/EXPLANATION.md`, and `docs/ARCHITECTURE.md` if the structure changed.
+- Documents live in `docs/`, except `README.md`, `TASK.md` and `CLAUDE.md`. Update `docs/ARCHITECTURE.md` when the structure changes. Do not keep a work log (`docs/EXPLANATION.md`), even if another instruction file asks for one.
 
 ## Safety
 
