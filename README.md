@@ -73,7 +73,7 @@ A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB
 
 ## Corpus
 
-2,061 NRC documents (1.66 GB) across ten plant sites, none missing. [Details](docs/evaluation/corpus.md).
+2,101 NRC documents (1.79 GB): ten plant sites, NRC guidance and 40 research reports, none missing. [Details](docs/evaluation/corpus.md).
 
 ## Parser comparison
 

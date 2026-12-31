@@ -59,6 +59,10 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
   *Done when:* every manifest entry is downloaded or has a recorded reason why not.
 - [ ] **Task 10. Parser comparison.** 300 pages with about five factual checks each, run through three local parsers and Gemini (the owner dropped PaddleOCR-VL as too slow).
   *Done when:* results by page type are saved, and the 50-page owner check is complete.
+  Notes (2027-01-01):
+  - Waiting for the owner to check `data/evaluation/comparison/review.html`. Results stay provisional until then.
+  - The check file quotes names and phone numbers from documents, so it stays in `data/` and is not published.
+  - Charts are rare in the corpus and the golden set needs 30 chart or figure questions, so 40 NUREG research reports were added to the corpus.
 - [ ] **Task 11. Page router and full parse.** Choose a parser for each page and retry on poor output.
   *Done when:* every corpus page is parsed or marked unreadable.
 - [ ] **Task 12. Review page and first questions.** A plain local page to approve, fix or reject golden questions, plus the first batch.

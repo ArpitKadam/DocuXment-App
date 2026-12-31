@@ -37,6 +37,24 @@ GUIDANCE_TYPES = ["NRC Information Notice", "NRC Regulatory Issue Summary", "Reg
 OLD_TYPES = [INSPECTION, EVENT_REPORT, AMENDMENT]
 OLD_PER_TYPE = 5
 MAX_PAGES = 100  # 10,000 results a query; reaching it is reported
+# Research reports, added because charts are rare in the rest of the corpus.
+REPORT_TYPE = "NUREG"
+REPORT_SERIES = ("NUREG/CR", "NUREG/IA")
+REPORT_COUNT = 40
+REPORT_PAGES = range(30, 151)
+
+
+def pick_reports(found: list[Document], count: int = REPORT_COUNT) -> list[Document]:
+    """An even spread over `found`, which is in date order."""
+    fitting = [
+        document
+        for document in found
+        if any(series in document.title for series in REPORT_SERIES)
+        and document.estimated_pages in REPORT_PAGES
+    ]
+    if len(fitting) <= count:
+        return fitting
+    return [fitting[i * len(fitting) // count] for i in range(count)]
 
 
 def collect(search: AdamsSearch) -> dict[str, Document]:
@@ -58,6 +76,10 @@ def collect(search: AdamsSearch) -> dict[str, Document]:
             add(document_type, date(2000, 1, 1), date(2000, 12, 31), OLD_PER_TYPE, dockets[0])
     for document_type in GUIDANCE_TYPES:
         add(document_type, START, END, 10_000, None)
+    reports = search.find(REPORT_TYPE, START, END, 10_000, max_pages=MAX_PAGES)
+    chosen = pick_reports(reports)
+    logger.info("%s: %d of %d chosen", REPORT_TYPE, len(chosen), len(reports))
+    documents.update({d.accession_number: d for d in chosen})
     return documents
 
 

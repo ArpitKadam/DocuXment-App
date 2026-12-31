@@ -1,10 +1,9 @@
 {
-  "downloaded": "2026-12-31",
-  "listed": 2061,
-  "have": 2061,
+  "downloaded": "2026-12-31, reports added 2027-01-01",
+  "listed": 2101,
+  "have": 2101,
   "missing_by_reason": {},
   "from_2000": 144,
-  "gigabytes": 1.66,
-  "also_kept_from_the_pilot": 9,
-  "hashes_verified": 2070
+  "gigabytes": 1.79,
+  "also_kept_from_the_pilot": 9
 }
