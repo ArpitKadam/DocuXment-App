@@ -71,6 +71,10 @@ A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB
 
 32 documents (561 pages): 96% of pages had a readable text layer. The proposed corpus is about 1,900 NRC documents and 39,000 pages across ten plant sites. [Pilot report](docs/evaluation/pilot-report.md).
 
+## Corpus
+
+2,061 NRC documents (1.66 GB) across ten plant sites, none missing. [Details](docs/evaluation/corpus.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.

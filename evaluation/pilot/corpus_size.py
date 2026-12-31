@@ -13,24 +13,7 @@ import httpx
 
 from app.core.settings import AdamsSettings
 from app.ingestion.adams import AdamsSearch
-from app.ingestion.pilot import AMENDMENT, EVENT_REPORT, INSPECTION
-
-START, END = date(2019, 1, 1), date(2025, 12, 31)
-SITES = {
-    "Arkansas Nuclear One": ["05000313", "05000368"],
-    "Brunswick": ["05000324", "05000325"],
-    "Columbia": ["05000397"],
-    "Davis-Besse": ["05000346"],
-    "Diablo Canyon": ["05000275", "05000323"],
-    "LaSalle": ["05000373", "05000374"],
-    "Palo Verde": ["05000528", "05000529", "05000530"],
-    "South Texas": ["05000498", "05000499"],
-    "Vogtle": ["05000424", "05000425", "05200025", "05200026"],
-    "Watts Bar": ["05000390", "05000391"],
-}
-SITE_TYPES = [INSPECTION, EVENT_REPORT, AMENDMENT, "Safety Evaluation"]
-GUIDANCE_TYPES = ["NRC Information Notice", "NRC Regulatory Issue Summary", "Regulatory Guide"]
-MAX_PAGES = 100  # 10,000 results a query; reaching it is reported
+from app.ingestion.corpus import END, GUIDANCE_TYPES, MAX_PAGES, SITE_TYPES, SITES, START
 
 
 def main() -> None:

@@ -4,7 +4,7 @@ Design: [docs/design/2026-12-31-production-rag-design.md](docs/design/2026-12-31
 
 **How this works:** one task at a time, delivered on feature branches through pull requests that are merged once every check passes. After each task, work stops. The next task starts only after "Go for Task n".
 
-**Status:** Tasks 1 to 8 done. Task 9 not started.
+**Status:** Tasks 1 to 9 done. Task 10 not started.
 
 ## Every task must
 
@@ -55,7 +55,7 @@ Benchmarks that need real models or paid Gemini calls are started by hand and sa
 
 ## Phase 2: corpus and parsing
 
-- [ ] **Task 9. Full download.** The approved plants and linked guidance.
+- [x] **Task 9. Full download.** The approved plants and linked guidance.
   *Done when:* every manifest entry is downloaded or has a recorded reason why not.
 - [ ] **Task 10. Parser comparison.** 300 pages with about five factual checks each, run through four local parsers and Gemini.
   *Done when:* results by page type are saved, and the 50-page owner check is complete.

@@ -136,9 +136,16 @@ def download_all(
                 _save_manifest(folder, manifest)
             continue
 
+        if not is_allowed(document.url):
+            # A bad record, not a sign the host is in trouble: no count, no wait.
+            entry.error = "address not allowed"
+            summary.failed += 1
+            logger.warning("%s not downloaded: %s", key, entry.error)
+            manifest[key] = entry
+            _save_manifest(folder, manifest)
+            continue
+
         try:
-            if not is_allowed(document.url):
-                raise FetchError("address not allowed")
             entry.sha256, entry.size = _download_pdf(client, document.url, target, sleep)
             summary.downloaded += 1
             failures_in_a_row = 0
