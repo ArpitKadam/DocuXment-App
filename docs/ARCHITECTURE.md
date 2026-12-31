@@ -12,11 +12,14 @@ backend/src/app/
   api/        main.py (the FastAPI app)
   ingestion/  adams.py (search), download.py (files and manifest), pilot.py (entry point)
               parse.py (entry point), pdfplumber_parser.py, render.py, score.py
+              adapters.py (heavy parsers' output into blocks)
+backend/parsers/  protocol.py, and one uv project each for docling/, mineru/, paddle/
+evaluation/parsing/  run.py, measure.py, sample pages, saved results
 backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), backend.Dockerfile
 .github/      CI workflow
-docs/         design, architecture, task plans
+docs/         design, architecture, task plans, evaluation reports
 pyproject.toml, uv.lock   Python project; .venv is created beside them
 .env.example  names of the required keys
 ```
@@ -64,6 +67,12 @@ Every parser produces `ParsedDocument` (`core/document.py`): pages, each with bl
 - Text from outside files and responses passes through `utf8_safe`, since half a surrogate pair cannot be saved.
 - Parsed files live in `data/parsed/<parser>/` and are redone only when the PDF or the parser version changes.
 - Parsing runs in the same process for now. Isolating it is Task 25.
+
+## Heavy parsers
+
+Docling, MinerU and PaddleOCR-VL pull in large libraries that conflict with each other, so each has its own environment under `backend/parsers/` and runs as a separate program. A worker writes one JSON line per page holding the library's own output, so a crash keeps the finished pages. `ingestion/adapters.py` turns that output into blocks; it treats it as untrusted (table spans are capped) and is tested in CI without the libraries.
+
+They are used only by the benchmark so far. Which one parses which page is Task 11. Measured cost: [parsing-cost.md](evaluation/parsing-cost.md).
 
 ## CI
 

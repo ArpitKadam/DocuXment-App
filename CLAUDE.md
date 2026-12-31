@@ -13,7 +13,7 @@ The project owner has given standing permission for the agent to run Git and Git
 
 - Never commit directly to `main`. Use one branch per feature or fix, named `feat/…`, `fix/…`, `docs/…` or `chore/…`.
 - Conventional commit messages, one line each.
-- Open a pull request against `main`, squash-merge it, then delete the branch.
+- Open a pull request against `main` and squash-merge it. Do not delete branches.
 - Merge only when every check passes. Never bypass a failing or missing check. Until CI exists, run the checks locally first and say so in the pull request.
 - No AI attribution anywhere: no `Co-Authored-By` trailers, no "generated with" lines, no session links.
 - Ask the owner each time before: force-pushing or rewriting history, deleting unmerged work, creating tags or releases, changing repository settings or collaborators.

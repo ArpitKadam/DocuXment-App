@@ -1,0 +1,23 @@
+{
+  "parser": "docling",
+  "free_ram_gb_before": 7.2,
+  "pages": 40,
+  "parsed": 40,
+  "failures": [],
+  "load_seconds": 66.297,
+  "seconds_per_page": {
+    "mean": 1.61,
+    "median": 1.02,
+    "max": 7.94
+  },
+  "total_seconds": 133.2,
+  "peak_ram_gb": 2.18,
+  "peak_private_gb": 4.92,
+  "peak_gpu_gb": 1.88,
+  "device": "cuda",
+  "versions": {
+    "docling": "2.159.2",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0
+}

@@ -33,6 +33,20 @@ uv run python -m app.ingestion.parse
 
 Results go to `data/parsed/` and `data/pages/`. This is the fast parser: it reads the text layer only, so scanned pages are marked unreadable for now.
 
+## Parser benchmark
+
+The fast parser and three heavy ones, run on the same 40 pages on a laptop with a 4 GB GPU. This measures cost only; how accurately each reads a page is not measured yet.
+
+| Parser | Pages parsed | Median s/page | Peak RAM | Peak GPU |
+|---|---|---|---|---|
+| pdfplumber | 40 of 40 | 0.27 | 0.1 GB | none |
+| Docling | 40 of 40 | 1.02 | 2.2 GB | 1.9 GB |
+| MinerU `basic` | 40 of 40 | 0.80 | 3.7 GB | 3.6 GB |
+| MinerU `standard` | 23 of 40 (out of GPU memory) | 0.89 | 3.3 GB | 3.6 GB |
+| PaddleOCR-VL | 40 of 40 | 52.2 | 6.4 GB | 3.7 GB |
+
+[Full results and method](docs/evaluation/parsing-cost.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.
