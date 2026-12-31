@@ -30,5 +30,6 @@ def test_saved_response_gives_the_same_manifest_fields() -> None:
             "docket_numbers": ["05000000"],
             "report_numbers": ["IR 2023001"],
             "url": "https://www.nrc.gov/docs/ML2401/ML24017A120.pdf",
+            "estimated_pages": None,
         }
     ]
