@@ -21,6 +21,22 @@ Saved summaries: [`evaluation/parsing/results/`](../../evaluation/parsing/result
 - Docling and MinerU `basic` are close enough in speed that reading quality should decide between them.
 - `pdfplumber` reads the text layer only, so "parsed" does not mean it got text: it marks scanned and garbled pages unreadable.
 
+## PaddleOCR-VL is dropped
+
+The owner dropped PaddleOCR-VL on 2026-12-31: it is too slow for this project and for production. It is left out of the parser comparison and will not be used by the page router.
+
+| Evidence, same 40 pages and same laptop | PaddleOCR-VL | Docling | MinerU `basic` |
+|---|---|---|---|
+| Median seconds per page | 52.2 | 1.02 | 0.80 |
+| Worst page | 358 s | 7.9 s | 10.2 s |
+| Hours per 1,000 pages | 17.5 | 0.4 | 0.5 |
+| Peak RAM, of 16 GB | 6.4 GB | 2.2 GB | 3.7 GB |
+| Peak GPU memory, of 4 GB | 3.7 GB | 1.9 GB | 3.6 GB |
+
+Projected to the whole corpus (about 39,000 pages), it would need about 28 hours for only the 4% of pages with no usable text, and weeks for every page.
+
+Its reading quality was **not** compared: the 300-page run was stopped after a few pages, at about 44 s a page. It may read difficult scans better than the parsers kept. These times are for PaddlePaddle on a 4 GB laptop card; a larger GPU or another serving engine could be much faster.
+
 ## How it was measured
 
 - Laptop: Ryzen 7 7435HS, 16 GB RAM, RTX 3050 Laptop with 4 GB, Windows 11. One run of each parser, one parser at a time.

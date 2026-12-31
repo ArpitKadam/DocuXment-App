@@ -1,0 +1,205 @@
+{
+  "parser": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "pages": 300,
+  "parsed": 273,
+  "failures": [
+    {
+      "kind": "text",
+      "document_id": "ML22132A212",
+      "page": 6,
+      "id": "p010",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML19003A487",
+      "page": 1,
+      "id": "p016",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML20139A017",
+      "page": 18,
+      "id": "p017",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML19309D596",
+      "page": 69,
+      "id": "p050",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML21042B877",
+      "page": 31,
+      "id": "p052",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "scan",
+      "document_id": "ML19150A323",
+      "page": 2,
+      "id": "p083",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "scan",
+      "document_id": "ML19150A323",
+      "page": 4,
+      "id": "p084",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML25041A288",
+      "page": 21,
+      "id": "p096",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML20310A385",
+      "page": 12,
+      "id": "p098",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML24225A160",
+      "page": 11,
+      "id": "p107",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML22132A212",
+      "page": 8,
+      "id": "p116",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML21347A952",
+      "page": 3,
+      "id": "p129",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML25062A130",
+      "page": 3,
+      "id": "p144",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML21340A221",
+      "page": 1,
+      "id": "p171",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML23037A091",
+      "page": 1,
+      "id": "p197",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML21321A365",
+      "page": 59,
+      "id": "p236",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML24298A129",
+      "page": 9,
+      "id": "p237",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML21081A150",
+      "page": 3,
+      "id": "p240",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML24298A129",
+      "page": 24,
+      "id": "p243",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML19045A614",
+      "page": 16,
+      "id": "p255",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML20238B871",
+      "page": 128,
+      "id": "p256",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML20135H141",
+      "page": 42,
+      "id": "p259",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "text",
+      "document_id": "ML19311C310",
+      "page": 13,
+      "id": "p264",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML19142A307",
+      "page": 3,
+      "id": "p276",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "table",
+      "document_id": "ML25125A315",
+      "page": 6,
+      "id": "p280",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "scan",
+      "document_id": "ML24183A174",
+      "page": 3,
+      "id": "p287",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    },
+    {
+      "kind": "figure",
+      "document_id": "ML25125A315",
+      "page": 1,
+      "id": "p296",
+      "error": "Gemini reported an error while answering (recitation: Request blocked due to copyright/recitation content. Please modify your input and retry.)"
+    }
+  ],
+  "seconds_per_page": {
+    "mean": 3.76,
+    "median": 3.52,
+    "max": 19.77
+  },
+  "input_tokens": 319521,
+  "output_tokens": 224726,
+  "cost_usd": "0.6576713"
+}

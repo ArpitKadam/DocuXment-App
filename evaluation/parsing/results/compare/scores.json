@@ -1,0 +1,326 @@
+{
+  "pdfplumber": {
+    "all": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1413,
+      "percent": 92.7,
+      "interval_95": [
+        90.6,
+        94.6
+      ]
+    },
+    "by_kind": {
+      "text": {
+        "pages": 163,
+        "checks": 817,
+        "passed": 786,
+        "percent": 96.2,
+        "interval_95": [
+          94.4,
+          97.7
+        ]
+      },
+      "table": {
+        "pages": 66,
+        "checks": 346,
+        "passed": 320,
+        "percent": 92.5,
+        "interval_95": [
+          86.0,
+          97.6
+        ]
+      },
+      "figure": {
+        "pages": 3,
+        "checks": 15,
+        "passed": 7,
+        "percent": 46.7,
+        "interval_95": [
+          0.0,
+          80.0
+        ]
+      },
+      "scan": {
+        "pages": 68,
+        "checks": 347,
+        "passed": 300,
+        "percent": 86.5,
+        "interval_95": [
+          81.6,
+          91.0
+        ]
+      }
+    },
+    "by_check": {
+      "text": 93.3,
+      "order": 97.6,
+      "row": 91.6,
+      "column": 76.0
+    },
+    "pages_without_output": 0,
+    "pages_with_output": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1413,
+      "percent": 92.7,
+      "interval_95": [
+        90.6,
+        94.6
+      ]
+    },
+    "no_text_layer": {
+      "pages": 4,
+      "checks": 21,
+      "passed": 0,
+      "percent": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "docling": {
+    "all": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1498,
+      "percent": 98.2,
+      "interval_95": [
+        97.1,
+        99.1
+      ]
+    },
+    "by_kind": {
+      "text": {
+        "pages": 163,
+        "checks": 817,
+        "passed": 812,
+        "percent": 99.4,
+        "interval_95": [
+          98.2,
+          100.0
+        ]
+      },
+      "table": {
+        "pages": 66,
+        "checks": 346,
+        "passed": 337,
+        "percent": 97.4,
+        "interval_95": [
+          94.5,
+          99.4
+        ]
+      },
+      "figure": {
+        "pages": 3,
+        "checks": 15,
+        "passed": 14,
+        "percent": 93.3,
+        "interval_95": [
+          80.0,
+          100.0
+        ]
+      },
+      "scan": {
+        "pages": 68,
+        "checks": 347,
+        "passed": 335,
+        "percent": 96.5,
+        "interval_95": [
+          94.2,
+          98.6
+        ]
+      }
+    },
+    "by_check": {
+      "text": 98.9,
+      "order": 98.8,
+      "row": 97.9,
+      "column": 90.6
+    },
+    "pages_without_output": 0,
+    "pages_with_output": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1498,
+      "percent": 98.2,
+      "interval_95": [
+        97.1,
+        99.1
+      ]
+    },
+    "no_text_layer": {
+      "pages": 4,
+      "checks": 21,
+      "passed": 11,
+      "percent": 52.4,
+      "interval_95": [
+        10.0,
+        81.8
+      ]
+    }
+  },
+  "mineru-basic": {
+    "all": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1450,
+      "percent": 95.1,
+      "interval_95": [
+        93.4,
+        96.7
+      ]
+    },
+    "by_kind": {
+      "text": {
+        "pages": 163,
+        "checks": 817,
+        "passed": 799,
+        "percent": 97.8,
+        "interval_95": [
+          95.7,
+          99.4
+        ]
+      },
+      "table": {
+        "pages": 66,
+        "checks": 346,
+        "passed": 331,
+        "percent": 95.7,
+        "interval_95": [
+          92.4,
+          98.3
+        ]
+      },
+      "figure": {
+        "pages": 3,
+        "checks": 15,
+        "passed": 8,
+        "percent": 53.3,
+        "interval_95": [
+          40.0,
+          80.0
+        ]
+      },
+      "scan": {
+        "pages": 68,
+        "checks": 347,
+        "passed": 312,
+        "percent": 89.9,
+        "interval_95": [
+          85.8,
+          93.6
+        ]
+      }
+    },
+    "by_check": {
+      "text": 95.3,
+      "order": 97.1,
+      "row": 94.7,
+      "column": 88.5
+    },
+    "pages_without_output": 0,
+    "pages_with_output": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1450,
+      "percent": 95.1,
+      "interval_95": [
+        93.4,
+        96.7
+      ]
+    },
+    "no_text_layer": {
+      "pages": 4,
+      "checks": 21,
+      "passed": 15,
+      "percent": 71.4,
+      "interval_95": [
+        40.0,
+        100.0
+      ]
+    }
+  },
+  "gemini": {
+    "all": {
+      "pages": 300,
+      "checks": 1525,
+      "passed": 1373,
+      "percent": 90.0,
+      "interval_95": [
+        86.7,
+        93.4
+      ]
+    },
+    "by_kind": {
+      "text": {
+        "pages": 163,
+        "checks": 817,
+        "passed": 749,
+        "percent": 91.7,
+        "interval_95": [
+          87.0,
+          95.7
+        ]
+      },
+      "table": {
+        "pages": 66,
+        "checks": 346,
+        "passed": 276,
+        "percent": 79.8,
+        "interval_95": [
+          70.7,
+          88.7
+        ]
+      },
+      "figure": {
+        "pages": 3,
+        "checks": 15,
+        "passed": 15,
+        "percent": 100.0,
+        "interval_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "scan": {
+        "pages": 68,
+        "checks": 347,
+        "passed": 333,
+        "percent": 96.0,
+        "interval_95": [
+          91.1,
+          99.7
+        ]
+      }
+    },
+    "by_check": {
+      "text": 92.7,
+      "order": 93.5,
+      "row": 76.8,
+      "column": 80.2
+    },
+    "pages_without_output": 27,
+    "pages_with_output": {
+      "pages": 273,
+      "checks": 1385,
+      "passed": 1373,
+      "percent": 99.1,
+      "interval_95": [
+        98.4,
+        99.7
+      ]
+    },
+    "no_text_layer": {
+      "pages": 4,
+      "checks": 21,
+      "passed": 16,
+      "percent": 76.2,
+      "interval_95": [
+        25.0,
+        100.0
+      ]
+    }
+  }
+}

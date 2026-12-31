@@ -1,0 +1,22 @@
+{
+  "parser": "pdfplumber",
+  "free_ram_gb_before": 5.6,
+  "pages": 300,
+  "parsed": 300,
+  "failures": [],
+  "load_seconds": 0.515,
+  "seconds_per_page": {
+    "mean": 0.58,
+    "median": 0.41,
+    "max": 6.59
+  },
+  "total_seconds": 175.1,
+  "peak_ram_gb": 0.14,
+  "peak_private_gb": 0.13,
+  "peak_gpu_gb": 0.05,
+  "device": "cpu",
+  "versions": {
+    "pdfplumber": "0.11.11"
+  },
+  "exit_code": 0
+}

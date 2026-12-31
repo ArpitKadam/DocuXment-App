@@ -238,3 +238,22 @@ def test_the_key_never_reaches_errors_logs_or_saved_files(
 
     seen = str(caught.value) + caplog.text + "".join(p.read_text() for p in tmp_path.iterdir())
     assert KEY.get_secret_value() not in seen
+
+
+def test_an_image_is_reserved_by_its_tokens_not_its_bytes(table: str) -> None:
+    server = Server()
+    image = {"type": "image", "data": "A" * 1_000_000, "mime_type": "image/png"}
+    history = [{"type": "user_input", "content": [image]}]
+
+    # A million bytes read as tokens would be $0.30 and pass this cap.
+    client(server, table, cap="0.01").generate(history, purpose="test", max_output_tokens=1000)
+
+    assert server.requests[0]["input"][0]["content"][0]["data"] == image["data"]
+
+
+def test_the_reason_for_an_error_event_is_kept_without_the_key(table: str) -> None:
+    error = {"code": "recitation", "message": f"blocked {KEY.get_secret_value()}"}
+    body = sse({"event_type": "error", "error": error})
+
+    with pytest.raises(FetchError, match=r"recitation: blocked \[key\]"):
+        client(Server(httpx.Response(200, content=body)), table).generate("Hi", purpose="test")

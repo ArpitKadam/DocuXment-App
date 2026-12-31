@@ -45,7 +45,7 @@ The fast parser and three heavy ones, run on the same 40 pages on a laptop with 
 | MinerU `standard` | 23 of 40 (out of GPU memory) | 0.89 | 3.3 GB | 3.6 GB |
 | PaddleOCR-VL | 40 of 40 | 52.2 | 6.4 GB | 3.7 GB |
 
-[Full results and method](docs/evaluation/parsing-cost.md).
+PaddleOCR-VL was then dropped as too slow: 50 times Docling's median time, or 17.5 hours per 1,000 pages. Its reading quality was not compared. [Full results and method](docs/evaluation/parsing-cost.md).
 
 ## Local model benchmark
 
@@ -74,6 +74,17 @@ A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB
 ## Corpus
 
 2,061 NRC documents (1.66 GB) across ten plant sites, none missing. [Details](docs/evaluation/corpus.md).
+
+## Parser comparison
+
+1,525 factual checks on 300 pages (provisional until the owner's sample check). [Details and limits](docs/evaluation/parser-comparison.md).
+
+| Parser | Checks passed | Tables | Median s/page |
+|---|---|---|---|
+| Docling | 98.2% | 97.4% | 0.99 |
+| MinerU `basic` | 95.1% | 95.7% | 1.06 |
+| pdfplumber | 92.7% | 92.5% | 0.41 |
+| Gemini 3.5 Flash-Lite | 90.0% (refused 9% of pages) | 79.8% | 3.52 |
 
 ## Develop
 
