@@ -1,0 +1,45 @@
+{
+  "qdrant": "1.21.0",
+  "nodes": 3,
+  "points": 100000,
+  "dimensions": 1024,
+  "shards": 6,
+  "copies": 2,
+  "load_seconds": 148,
+  "index_seconds": 5,
+  "indexed_vectors": 99466,
+  "memory_empty": {
+    "docuxment-cluster-node2-1": {
+      "total": 75,
+      "process": 71,
+      "file_cache": 0
+    },
+    "docuxment-cluster-node3-1": {
+      "total": 76,
+      "process": 71,
+      "file_cache": 0
+    },
+    "docuxment-cluster-node1-1": {
+      "total": 76,
+      "process": 71,
+      "file_cache": 0
+    }
+  },
+  "memory_loaded": {
+    "docuxment-cluster-node2-1": {
+      "total": 424,
+      "process": 84,
+      "file_cache": 322
+    },
+    "docuxment-cluster-node3-1": {
+      "total": 427,
+      "process": 84,
+      "file_cache": 324
+    },
+    "docuxment-cluster-node1-1": {
+      "total": 400,
+      "process": 54,
+      "file_cache": 325
+    }
+  }
+}

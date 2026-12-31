@@ -47,6 +47,22 @@ The fast parser and three heavy ones, run on the same 40 pages on a laptop with 
 
 [Full results and method](docs/evaluation/parsing-cost.md).
 
+## Local model benchmark
+
+All run on a 4 GB laptop GPU. Speed and memory only; search quality is not measured yet.
+
+| Model | Job | Speed | Peak GPU | Peak RAM |
+|---|---|---|---|---|
+| Granite small r2 | embedding | 114 chunks/s | 0.3 GB | 1.4 GB |
+| Qwen3-Embedding-0.6B | embedding | 14 chunks/s | 2.3 GB | 2.0 GB |
+| Nemotron-3-Embed-1B | embedding | 10.5 chunks/s | 2.8 GB | 3.0 GB |
+| fermi-512 | keyword vectors | 33 chunks/s | 1.7 GB | 1.2 GB |
+| Ettin 150M | rerank 30 chunks | 0.50 s | 0.6 GB | 1.6 GB |
+| Ettin 400M | rerank 30 chunks | 1.05 s | 1.3 GB | 2.0 GB |
+| Qwen3-Reranker-0.6B | rerank 30 chunks | 2.29 s | 2.5 GB | 1.9 GB |
+
+A three-node Qdrant cluster holding 100,000 vectors twice over uses about 1.3 GB of memory. [Full results and method](docs/evaluation/local-models.md).
+
 ## Develop
 
 You also need [uv](https://docs.astral.sh/uv/). It creates `.venv` in the project folder.

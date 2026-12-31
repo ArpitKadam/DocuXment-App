@@ -1,0 +1,31 @@
+{
+  "model": "qwen3-embed",
+  "repository": "Qwen/Qwen3-Embedding-0.6B",
+  "kind": "embed",
+  "timings": {
+    "query": {
+      "batches": 10,
+      "median_seconds": 0.125,
+      "worst_seconds": 0.875,
+      "items_per_second": 5.0,
+      "dimensions": 1024
+    },
+    "documents": {
+      "batches": 16,
+      "median_seconds": 0.531,
+      "worst_seconds": 0.984,
+      "items_per_second": 14.0,
+      "dimensions": 1024
+    }
+  },
+  "failures": [],
+  "load_seconds": 16.985,
+  "peak_ram_gb": 1.95,
+  "peak_gpu_gb": 2.31,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}

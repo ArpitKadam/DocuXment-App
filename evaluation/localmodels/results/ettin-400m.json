@@ -1,0 +1,23 @@
+{
+  "model": "ettin-400m",
+  "repository": "cross-encoder/ettin-reranker-400m-v1",
+  "kind": "rerank",
+  "timings": {
+    "rerank": {
+      "batches": 10,
+      "median_seconds": 1.046,
+      "worst_seconds": 1.797,
+      "items_per_second": 26.5
+    }
+  },
+  "failures": [],
+  "load_seconds": 20.921,
+  "peak_ram_gb": 2.04,
+  "peak_gpu_gb": 1.32,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}

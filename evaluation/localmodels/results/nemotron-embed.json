@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-embed",
+  "repository": "nvidia/Nemotron-3-Embed-1B-BF16",
+  "kind": "embed",
+  "timings": {
+    "query": {
+      "batches": 10,
+      "median_seconds": 0.078,
+      "worst_seconds": 1.0,
+      "items_per_second": 6.2,
+      "dimensions": 2048
+    },
+    "documents": {
+      "batches": 16,
+      "median_seconds": 0.703,
+      "worst_seconds": 1.312,
+      "items_per_second": 10.5,
+      "dimensions": 2048
+    }
+  },
+  "failures": [],
+  "load_seconds": 20.297,
+  "peak_ram_gb": 3.0,
+  "peak_gpu_gb": 2.81,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "model": "qwen3-rerank",
+  "repository": "Qwen/Qwen3-Reranker-0.6B",
+  "kind": "rerank",
+  "timings": {
+    "rerank": {
+      "batches": 10,
+      "median_seconds": 2.289,
+      "worst_seconds": 2.86,
+      "items_per_second": 13.0
+    }
+  },
+  "failures": [],
+  "load_seconds": 20.078,
+  "peak_ram_gb": 1.93,
+  "peak_gpu_gb": 2.47,
+  "device": "cuda",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sentence-transformers": "5.7.0"
+  }
+}
