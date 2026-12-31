@@ -7,7 +7,17 @@ from datetime import date
 from typing import Annotated, Any
 
 import httpx
-from pydantic import AliasChoices, BaseModel, BeforeValidator, Field, SecretStr, ValidationError
+from pydantic import (
+    AfterValidator,
+    AliasChoices,
+    BaseModel,
+    BeforeValidator,
+    Field,
+    SecretStr,
+    ValidationError,
+)
+
+from app.core.document import utf8_safe
 
 logger = logging.getLogger(__name__)
 
@@ -63,8 +73,9 @@ def _as_text(value: Any) -> Any:
     return "" if value is None else value
 
 
-Text = Annotated[str, BeforeValidator(_as_text)]
-Texts = Annotated[list[str], BeforeValidator(_as_list)]
+Safe = Annotated[str, AfterValidator(utf8_safe)]
+Text = Annotated[Safe, BeforeValidator(_as_text)]
+Texts = Annotated[list[Safe], BeforeValidator(_as_list)]
 
 
 def _field(api_name: str, name: str, **options: Any) -> Any:
@@ -79,7 +90,7 @@ class Document(BaseModel):
         "AccessionNumber", "accession_number", pattern=r"^ML[0-9]{5}[0-9A-Z][0-9]{3}$"
     )
     title: Text = _field("DocumentTitle", "title", default="")
-    document_date: str | None = _field("DocumentDate", "document_date", default=None)
+    document_date: Safe | None = _field("DocumentDate", "document_date", default=None)
     document_types: Texts = _field("DocumentType", "document_types", default_factory=list)
     docket_numbers: Texts = _field("DocketNumber", "docket_numbers", default_factory=list)
     report_numbers: Texts = _field("DocumentReportNumber", "report_numbers", default_factory=list)

@@ -4,13 +4,14 @@ How the repository is built now. The planned system is in [the design document](
 
 ## Current state
 
-One API with a health check, its two databases, and a command-line downloader for ADAMS documents.
+One API with a health check, its two databases, and command-line steps that download ADAMS documents and parse them into pages.
 
 ```
 backend/src/app/
-  core/       settings.py (configuration), health.py (database checks)
+  core/       settings.py (configuration), health.py (database checks), document.py (parser output)
   api/        main.py (the FastAPI app)
   ingestion/  adams.py (search), download.py (files and manifest), pilot.py (entry point)
+              parse.py (entry point), pdfplumber_parser.py, render.py, score.py
 backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), backend.Dockerfile
@@ -34,6 +35,7 @@ flowchart LR
   P[ingestion/pilot.py] --> S[adams.py] -->|key| A[(ADAMS search API)]
   P --> D[download.py] -->|no key| W[(www.nrc.gov PDFs)]
   D --> F[(data/pdfs and data/manifest.json)]
+  F --> X[parse.py] --> J[(data/parsed and data/pages)]
 ```
 
 ## Rules the code keeps
@@ -50,6 +52,18 @@ flowchart LR
 - Published ports bind to `127.0.0.1`. The image build context is an allow-list (`.dockerignore`).
 - A red-team test fails if a `.env` file or anything shaped like a key would be committed.
 - Tests reach only this machine (`pytest-socket`). PostgreSQL's C driver is outside that block.
+
+## Parser output
+
+Every parser produces `ParsedDocument` (`core/document.py`): pages, each with blocks of type `text`, `heading`, `table` or `figure`, in reading order.
+
+- A block's box is left, top, right, bottom as fractions of the page as displayed, so it works at any image size.
+- A page is `ok`, `blank` or `unreadable`. An unreadable page has no blocks, so garbled text is never indexed.
+- A broken file or page is recorded, not raised. Page images are capped at 25 million pixels and 10,000 pixels a side, and documents at 2,000 pages.
+- PDFium and pdfminer must report the same page count. `pdfplumber` is never closed as a whole, because closing it builds every page in the file.
+- Text from outside files and responses passes through `utf8_safe`, since half a surrogate pair cannot be saved.
+- Parsed files live in `data/parsed/<parser>/` and are redone only when the PDF or the parser version changes.
+- Parsing runs in the same process for now. Isolating it is Task 25.
 
 ## CI
 

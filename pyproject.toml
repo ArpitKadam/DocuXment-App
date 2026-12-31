@@ -9,8 +9,10 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.170.8",
     "httpx>=0.29.0",
+    "pdfplumber>=0.11.11",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
+    "pypdfium2>=5.16.1",
     "qdrant-client>=1.21.0",
     "uvicorn>=0.58.0",
 ]
@@ -25,6 +27,7 @@ module-root = "backend/src"
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
+pythonpath = ["backend/tests"]
 # Only this machine is reachable from tests, so an accidental outside call fails.
 addopts = ["--allow-hosts=127.0.0.1,::1,localhost", "--strict-markers", "--import-mode=importlib"]
 # Expected: the test databases are plain HTTP on this machine.
@@ -45,6 +48,7 @@ select = ["E", "F", "W", "I", "UP", "B", "S", "SIM"]
 python_version = "3.12"
 strict = true
 files = ["backend/src", "backend/tests"]
+mypy_path = "backend/tests"
 plugins = ["pydantic.mypy"]
 
 [dependency-groups]
@@ -55,3 +59,7 @@ dev = [
     "pytest-socket>=0.8.1",
     "ruff>=0.17.8",
 ]
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber.*", "pypdfium2.*"]
+ignore_missing_imports = true
