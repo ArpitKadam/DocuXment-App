@@ -1,0 +1,44 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "schema_with_tools": true,
+  "turns": [
+    {
+      "status": "requires_action",
+      "input_tokens": 73,
+      "output_tokens": 24,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "cost_usd": "0.0000819",
+      "seconds": 1.44,
+      "seconds_to_first_text": null,
+      "text_chunks": 0,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "latest_inspection",
+          "arguments": {
+            "docket": "05000325"
+          }
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "input_tokens": 126,
+      "output_tokens": 26,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "cost_usd": "0.0001028",
+      "seconds": 1.08,
+      "seconds_to_first_text": 0.84,
+      "text_chunks": 3,
+      "text": "{\n  \"docket\": \"05000325\",\n  \"findings\": 2\n}",
+      "tool_calls": []
+    }
+  ],
+  "answer": {
+    "docket": "05000325",
+    "findings": 2
+  },
+  "total_spent_usd": "0.00018470"
+}

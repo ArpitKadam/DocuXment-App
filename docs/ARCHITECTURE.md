@@ -8,8 +8,9 @@ One API with a health check, its two databases, and command-line steps that down
 
 ```
 backend/src/app/
-  core/       settings.py (configuration), health.py (database checks), document.py (parser output)
+  core/       settings.py (configuration), health.py (database checks), document.py (parser output), http.py (retries)
   api/        main.py (the FastAPI app)
+  agent/      gemini.py (the Gemini client), spend.py (cost records and the cap)
   ingestion/  adams.py (search), download.py (files and manifest), pilot.py (entry point)
               parse.py (entry point), pdfplumber_parser.py, render.py, score.py
               adapters.py (heavy parsers' output into blocks)
@@ -17,6 +18,7 @@ backend/parsers/  protocol.py, and one uv project each for docling/, mineru/, pa
 evaluation/parsing/  run.py, measure.py, sample pages, saved results
 backend/localmodels/  a fourth uv project: model catalog, download, GPU worker
 evaluation/localmodels/  run.py, cluster.py, batches.py, saved results
+evaluation/gemini/  check.py (a real call) and its saved responses
 backend/tests/
   unit/  hermetic/  regression/  redteam/
 infra/        compose.yaml (run), compose.test.yaml (tests), compose.cluster.yaml (three Qdrant nodes), backend.Dockerfile
@@ -79,6 +81,17 @@ They are used only by the benchmark so far. Which one parses which page is Task 
 ## Local models
 
 Embedding and reranking models live in `backend/localmodels/`, a separate environment so PyTorch stays out of the API image. For now they are used only by the benchmark, through the parser workers' protocol. Measured cost: [local-models.md](evaluation/local-models.md).
+
+## Gemini
+
+`agent/gemini.py` is the only code that calls Gemini. It uses the Interactions REST API through `httpx`, not Google's SDK, so nothing retries or continues a call without the app knowing.
+
+- Every request sends `store: false`; the caller keeps the history and appends the model's steps unchanged, thought signatures included.
+- Before each attempt, `spend.py` reserves the worst possible cost in PostgreSQL (one byte of request counted as one token, plus the full output limit). If that would pass the cap, nothing is sent. The real cost replaces it afterwards.
+- A call that may have been billed but never finished stays charged at the worst case. Refused and unconnected calls cost nothing.
+- The record lives in the PostgreSQL volume. Deleting the volume resets the count, so keep a budget alert on the Google account too.
+- Saved responses are keyed by the whole request and are for benchmarks only.
+- Check against the live API: [gemini-check.md](evaluation/gemini-check.md).
 
 ## CI
 

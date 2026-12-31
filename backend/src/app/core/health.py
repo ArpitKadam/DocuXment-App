@@ -13,14 +13,7 @@ logger = logging.getLogger(__name__)
 
 def postgres_is_up(settings: Settings) -> bool:
     try:
-        with psycopg.connect(
-            host=settings.postgres_host,
-            port=settings.postgres_port,
-            user=settings.postgres_user,
-            password=settings.postgres_password.get_secret_value(),
-            dbname=settings.postgres_db,
-            connect_timeout=2,
-        ) as connection:
+        with psycopg.connect(**settings.postgres_connection()) as connection:
             connection.execute("SELECT 1")
     except psycopg.Error as error:
         logger.warning("PostgreSQL check failed: %s", type(error).__name__)

@@ -1,0 +1,30 @@
+event: interaction.created
+data: {"interaction":{"object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.created"}
+
+event: interaction.status_update
+data: {"status":"in_progress","event_type":"interaction.status_update"}
+
+event: step.start
+data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":0,"delta":{"signature":"EqQBCqEBAVjVB3s6HaGrI39o0llZ8/Z838+IANxICuLAnN0Cd90dXwiXMH+hpYR0VWJwbN9VACi9NEOwrSSmzJvijr9djFcsPwDVnakaEbzUNZxgIiZwfQyBc8uvBloarBE/81LZRk5g8hmQVTiZDv+H9g7Aos9usE0ciqQE5XuKekzdOS9sDdwPz67siSVJs0i5mgo54mw8w2S82r+Ae1uV/SlgLs0=","type":"thought_signature"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":0,"event_type":"step.stop"}
+
+event: step.start
+data: {"index":1,"step":{"id":"call_14074282832300266724","type":"function_call","name":"latest_inspection","arguments":{}},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"{\"docket\":\"05000325\"}","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+
+event: interaction.completed
+data: {"interaction":{"status":"requires_action","usage":{"total_tokens":97,"total_input_tokens":73,"input_tokens_by_modality":[{"modality":"text","tokens":73}],"total_cached_tokens":0,"total_output_tokens":24,"total_tool_use_tokens":0,"total_thought_tokens":0,"initial_input_tokens":73},"created":"2026-12-31T15:05:05Z","updated":"2026-12-31T15:05:05Z","service_tier":"standard","object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.completed"}
+
+event: done
+data: [DONE]
+
